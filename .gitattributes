@@ -1,0 +1,8 @@
+# Единые окончания строк: в репозитории LF, скрипты bash — всегда LF (иначе не запустятся из-под Git Bash/WSL)
+* text=auto eol=lf
+*.sh text eol=lf
+*.sql text eol=lf
+*.md text eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary

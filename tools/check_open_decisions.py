@@ -8,7 +8,8 @@ def section(a, b):
 A = re.findall(r'\n\| ([A-Z0-9]+-A\d+) \|', section('## 1. APPROVED', '## 2. OPEN'))
 O = re.findall(r'\n\| ([A-Z0-9]+-O\d+) \|', section('## 2. OPEN', '## 3. PROPOSED'))
 P = re.findall(r'\n\| ([A-Z0-9]+-P\d+) \|', section('## 3. PROPOSED', '## 4.'))
-known = set(A) | set(O) | set(P)
+C = re.findall(r'\n\| ([A-Z0-9]+-O\d+) \|', reg[reg.index('## 5. Закрытые'):]) if '## 5. Закрытые' in reg else []  # закрытые вопросы: известны, но не считаются
+known = set(A) | set(O) | set(P) | set(C)
 problems = [f'дубль ID: {x}' for L in (A, O, P) for x in set(L) if L.count(x) > 1]
 files = glob.glob('docs/specifications/[0-9][0-9]_*.md') + glob.glob('docs/audits/*.md') + glob.glob('docs/architecture/*.md') \
       + glob.glob('supabase/migrations/*.sql')

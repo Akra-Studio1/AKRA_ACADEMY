@@ -1,0 +1,49 @@
+# --- Секреты и локальные переменные окружения ---
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
+*.p12
+*.pfx
+supabase/.env
+supabase/functions/.env*
+!supabase/functions/.env.example
+
+# --- Зависимости и сборка ---
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# --- Локальные базы, служебные папки Supabase и Cloudflare ---
+.supabase/
+supabase/.temp/
+supabase/.branches/
+.wrangler/
+pgdata/
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+
+# --- Временные файлы, логи, архивы ---
+*.log
+*.tmp
+*.bak
+*.swp
+*.zip
+*.7z
+*.rar
+__pycache__/
+*.pyc
+
+# --- Системные и редакторские файлы ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,55 @@
+/* AKRA Academy · Calm Premium Learning — дизайн-токены (Tailwind CSS v4).
+   Палитра утверждена владельцем 21.12.2026. Не заменять случайными цветами.
+   Текст и кнопки — только оттенки с контрастом ≥ 4.5:1 (WCAG AA). */
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  /* Бренд — фоны и декор */
+  --color-ivory: #F1F1EA;
+  --color-charcoal: #202522;
+  --color-sage: #829887;
+  --color-lavender: #82749D;
+
+  /* Доступные оттенки — текст, ссылки, кнопки, статусы */
+  --color-sage-700: #667C6B;     /* Primary-кнопка, белый текст 4.51 */
+  --color-sage-800: #5E7263;     /* ссылки и фокус на Ivory 4.56 */
+  --color-lavender-700: #756691; /* текст на Ivory 4.55, белый на нём 5.17 */
+  --color-lavender-300: #9184A9; /* Lavender-текст в тёмной теме 4.50 */
+  --color-ink-muted: #696F69;    /* вторичный текст 4.54 */
+  --color-success-700: #5D7E68;
+  --color-warning-700: #956F33;
+  --color-error-700: #B25D5D;
+  --color-info-700: #5D7997;
+  --color-border-input: #8F977F;
+
+  /* Скругления */
+  --radius-sm: 6px;
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-panel: 20px;
+
+  /* Движение: обычные переходы 150–250 мс */
+  --ease-calm: cubic-bezier(.2, .7, .2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 250ms;
+}
+
+/* Праздничная тема меняет только акценты; по умолчанию — акценты бренда */
+:root {
+  --holiday-accent: var(--color-sage-700);
+  --holiday-accent-2: var(--color-lavender-700);
+}
+
+/* Фокус с клавиатуры */
+:focus-visible { outline: 2px solid var(--color-sage-800); outline-offset: 2px; }
+
+/* Уважение к настройке «уменьшить движение» */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
