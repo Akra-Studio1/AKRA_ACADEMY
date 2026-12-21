@@ -43,3 +43,19 @@ python3 tools/check_open_decisions.py    # реестр решений без р
 ## Лицензия
 
 Проприетарный проект Akra Studio. Все права защищены. Использование без разрешения владельца не допускается.
+
+## Веб-приложение (`web/`)
+
+React 19 + TypeScript + Vite + Tailwind CSS v4, Motion, Anime.js, lucide-react, компоненты Kokonut UI (только бесплатные, MIT).
+
+```bash
+cd web
+npm install
+cp .env.example .env.local   # вписать VITE_SUPABASE_URL и VITE_SUPABASE_ANON_KEY (только публичные значения)
+npm run dev                  # локально
+npm test                     # тесты: каталог, языки, праздничные темы
+npm run build                # сборка в web/dist
+```
+
+- Каталог курсов собирается из утверждённой карты: `python3 scripts/build-catalog.py` (сборка падает, если нет перевода на KK или EN).
+- Предпросмотр праздничной темы: добавить `?holiday=newyear` (`march8`, `may7`, `dec16`, `aug13`) к адресу.

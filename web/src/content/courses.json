@@ -1,0 +1,1543 @@
+[
+ {
+  "id": "techlab",
+  "name": "TechLab",
+  "goal": {
+   "ru": "Дать новичку практическую основу IT: от логики программ до собственного работающего сайта с данными и базовой защитой.",
+   "kk": "Жаңадан бастаушыға IT-дің практикалық негізін беру: бағдарлама логикасынан деректері мен базалық қорғанысы бар өз жұмыс сайтына дейін.",
+   "en": "Give beginners a practical IT foundation: from program logic to their own working website with data and basic security."
+  },
+  "sections": [
+   {
+    "id": "A",
+    "title": {
+     "ru": "Основы IT и мышление программиста",
+     "kk": "IT негіздері және бағдарламашы ойлауы",
+     "en": "IT fundamentals and programmer thinking"
+    },
+    "modules": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "B",
+    "title": {
+     "ru": "Программирование на Python",
+     "kk": "Python тілінде бағдарламалау",
+     "en": "Programming in Python"
+    },
+    "modules": [
+     3,
+     4
+    ]
+   },
+   {
+    "id": "C",
+    "title": {
+     "ru": "Веб-разработка",
+     "kk": "Веб-әзірлеу",
+     "en": "Web development"
+    },
+    "modules": [
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "id": "D",
+    "title": {
+     "ru": "Данные, безопасность и продукт",
+     "kk": "Деректер, қауіпсіздік және өнім",
+     "en": "Data, security and product"
+    },
+    "modules": [
+     8,
+     9,
+     10
+    ]
+   }
+  ],
+  "modules": [
+   {
+    "n": 1,
+    "title": {
+     "ru": "Как устроены компьютер и интернет",
+     "kk": "Компьютер мен интернет қалай құрылған",
+     "en": "How computers and the internet work"
+    },
+    "goal": {
+     "ru": "Понимать, что происходит «под капотом» устройства и сайта.",
+     "kk": "Құрылғы мен сайттың «ішінде» не болып жатқанын түсіну.",
+     "en": "Understand what happens “under the hood” of a device and a website."
+    },
+    "lessons": [
+     {
+      "n": "1.1",
+      "title": {
+       "ru": "Компьютер: железо и программы",
+       "kk": "Компьютер: жабдық және бағдарламалар",
+       "en": "Computer: hardware and software"
+      }
+     },
+     {
+      "n": "1.2",
+      "title": {
+       "ru": "Файлы, папки и форматы",
+       "kk": "Файлдар, қалталар және форматтар",
+       "en": "Files, folders and formats"
+      }
+     },
+     {
+      "n": "1.3",
+      "title": {
+       "ru": "Как работает интернет",
+       "kk": "Интернет қалай жұмыс істейді",
+       "en": "How the internet works"
+      }
+     },
+     {
+      "n": "1.4",
+      "title": {
+       "ru": "Браузер и инструменты разработчика",
+       "kk": "Браузер және әзірлеуші құралдары",
+       "en": "The browser and developer tools"
+      }
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "title": {
+     "ru": "Алгоритмы и логика",
+     "kk": "Алгоритмдер және логика",
+     "en": "Algorithms and logic"
+    },
+    "goal": {
+     "ru": "Мыслить шагами, условиями и циклами до изучения языка.",
+     "kk": "Тілді үйренбей тұрып қадамдармен, шарттармен және циклдармен ойлау.",
+     "en": "Think in steps, conditions and loops before learning a language."
+    },
+    "lessons": [
+     {
+      "n": "2.1",
+      "title": {
+       "ru": "Что такое алгоритм",
+       "kk": "Алгоритм деген не",
+       "en": "What an algorithm is"
+      }
+     },
+     {
+      "n": "2.2",
+      "title": {
+       "ru": "Условия: если… то…",
+       "kk": "Шарттар: егер… онда…",
+       "en": "Conditions: if… then…"
+      }
+     },
+     {
+      "n": "2.3",
+      "title": {
+       "ru": "Циклы: повторять, пока…",
+       "kk": "Циклдар: … болғанша қайталау",
+       "en": "Loops: repeat while…"
+      }
+     },
+     {
+      "n": "2.4",
+      "title": {
+       "ru": "Отладка: поиск ошибок в логике",
+       "kk": "Жөндеу: логикадағы қателерді табу",
+       "en": "Debugging: finding logic errors"
+      }
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "title": {
+     "ru": "Python: первые программы",
+     "kk": "Python: алғашқы бағдарламалар",
+     "en": "Python: first programs"
+    },
+    "goal": {
+     "ru": "Запускать программы и работать с переменными и вводом.",
+     "kk": "Бағдарламаларды іске қосу, айнымалылармен және енгізумен жұмыс істеу.",
+     "en": "Run programs and work with variables and input."
+    },
+    "lessons": [
+     {
+      "n": "3.1",
+      "title": {
+       "ru": "Первая программа и print",
+       "kk": "Алғашқы бағдарлама және print",
+       "en": "Your first program and print"
+      }
+     },
+     {
+      "n": "3.2",
+      "title": {
+       "ru": "Переменные и типы данных",
+       "kk": "Айнымалылар және деректер түрлері",
+       "en": "Variables and data types"
+      }
+     },
+     {
+      "n": "3.3",
+      "title": {
+       "ru": "Ввод данных и преобразование типов",
+       "kk": "Деректерді енгізу және түрлендіру",
+       "en": "Input and type conversion"
+      }
+     },
+     {
+      "n": "3.4",
+      "title": {
+       "ru": "Условия в Python",
+       "kk": "Python-дағы шарттар",
+       "en": "Conditions in Python"
+      }
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "title": {
+     "ru": "Python: данные и функции",
+     "kk": "Python: деректер және функциялар",
+     "en": "Python: data and functions"
+    },
+    "goal": {
+     "ru": "Работать со списками, циклами и функциями.",
+     "kk": "Тізімдермен, циклдармен және функциялармен жұмыс істеу.",
+     "en": "Work with lists, loops and functions."
+    },
+    "lessons": [
+     {
+      "n": "4.1",
+      "title": {
+       "ru": "Циклы for и while",
+       "kk": "for және while циклдары",
+       "en": "for and while loops"
+      }
+     },
+     {
+      "n": "4.2",
+      "title": {
+       "ru": "Списки",
+       "kk": "Тізімдер",
+       "en": "Lists"
+      }
+     },
+     {
+      "n": "4.3",
+      "title": {
+       "ru": "Словари",
+       "kk": "Сөздіктер",
+       "en": "Dictionaries"
+      }
+     },
+     {
+      "n": "4.4",
+      "title": {
+       "ru": "Функции",
+       "kk": "Функциялар",
+       "en": "Functions"
+      }
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "title": {
+     "ru": "HTML: структура сайта",
+     "kk": "HTML: сайт құрылымы",
+     "en": "HTML: website structure"
+    },
+    "goal": {
+     "ru": "Размечать содержание страницы правильными тегами.",
+     "kk": "Бет мазмұнын дұрыс тегтермен белгілеу.",
+     "en": "Mark up page content with the right tags."
+    },
+    "lessons": [
+     {
+      "n": "5.1",
+      "title": {
+       "ru": "Теги, документ, заголовки",
+       "kk": "Тегтер, құжат, тақырыптар",
+       "en": "Tags, document, headings"
+      }
+     },
+     {
+      "n": "5.2",
+      "title": {
+       "ru": "Ссылки, изображения и alt",
+       "kk": "Сілтемелер, суреттер және alt",
+       "en": "Links, images and alt"
+      }
+     },
+     {
+      "n": "5.3",
+      "title": {
+       "ru": "Списки и таблицы",
+       "kk": "Тізімдер мен кестелер",
+       "en": "Lists and tables"
+      }
+     },
+     {
+      "n": "5.4",
+      "title": {
+       "ru": "Формы и семантика",
+       "kk": "Формалар және семантика",
+       "en": "Forms and semantics"
+      }
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "title": {
+     "ru": "CSS: оформление и адаптивность",
+     "kk": "CSS: безендіру және бейімделу",
+     "en": "CSS: styling and responsiveness"
+    },
+    "goal": {
+     "ru": "Оформлять страницы и адаптировать их под телефон.",
+     "kk": "Беттерді безендіру және оларды телефонға бейімдеу.",
+     "en": "Style pages and adapt them for phones."
+    },
+    "lessons": [
+     {
+      "n": "6.1",
+      "title": {
+       "ru": "Селекторы, цвета и шрифты",
+       "kk": "Селекторлар, түстер және қаріптер",
+       "en": "Selectors, colors and fonts"
+      }
+     },
+     {
+      "n": "6.2",
+      "title": {
+       "ru": "Блочная модель",
+       "kk": "Блоктық модель",
+       "en": "The box model"
+      }
+     },
+     {
+      "n": "6.3",
+      "title": {
+       "ru": "Flexbox и сетка",
+       "kk": "Flexbox және тор",
+       "en": "Flexbox and grid"
+      }
+     },
+     {
+      "n": "6.4",
+      "title": {
+       "ru": "Адаптивная вёрстка и контраст",
+       "kk": "Бейімделгіш беттеу және контраст",
+       "en": "Responsive layout and contrast"
+      }
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "title": {
+     "ru": "JavaScript: интерактивность",
+     "kk": "JavaScript: интерактивтілік",
+     "en": "JavaScript: interactivity"
+    },
+    "goal": {
+     "ru": "Оживлять страницу: события, данные, проверки.",
+     "kk": "Бетті жандандыру: оқиғалар, деректер, тексерулер.",
+     "en": "Bring a page to life: events, data, validation."
+    },
+    "lessons": [
+     {
+      "n": "7.1",
+      "title": {
+       "ru": "Переменные и функции в JS",
+       "kk": "JS-тегі айнымалылар мен функциялар",
+       "en": "Variables and functions in JS"
+      }
+     },
+     {
+      "n": "7.2",
+      "title": {
+       "ru": "DOM и события",
+       "kk": "DOM және оқиғалар",
+       "en": "The DOM and events"
+      }
+     },
+     {
+      "n": "7.3",
+      "title": {
+       "ru": "Массивы и циклы в JS",
+       "kk": "JS-тегі массивтер мен циклдар",
+       "en": "Arrays and loops in JS"
+      }
+     },
+     {
+      "n": "7.4",
+      "title": {
+       "ru": "Проверка форм",
+       "kk": "Формаларды тексеру",
+       "en": "Form validation"
+      }
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "title": {
+     "ru": "Данные и SQL",
+     "kk": "Деректер және SQL",
+     "en": "Data and SQL"
+    },
+    "goal": {
+     "ru": "Понимать базы данных и писать запросы.",
+     "kk": "Деректер қорын түсіну және сұраулар жазу.",
+     "en": "Understand databases and write queries."
+    },
+    "lessons": [
+     {
+      "n": "8.1",
+      "title": {
+       "ru": "Что такое база данных",
+       "kk": "Деректер қоры деген не",
+       "en": "What a database is"
+      }
+     },
+     {
+      "n": "8.2",
+      "title": {
+       "ru": "SELECT и WHERE",
+       "kk": "SELECT және WHERE",
+       "en": "SELECT and WHERE"
+      }
+     },
+     {
+      "n": "8.3",
+      "title": {
+       "ru": "Сортировка, группировка, агрегаты",
+       "kk": "Сұрыптау, топтау, агрегаттар",
+       "en": "Sorting, grouping, aggregates"
+      }
+     },
+     {
+      "n": "8.4",
+      "title": {
+       "ru": "Связи таблиц и JOIN",
+       "kk": "Кестелер байланысы және JOIN",
+       "en": "Table relationships and JOIN"
+      }
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "title": {
+     "ru": "Основы кибербезопасности",
+     "kk": "Киберқауіпсіздік негіздері",
+     "en": "Cybersecurity basics"
+    },
+    "goal": {
+     "ru": "Защищать себя и свои проекты от типичных угроз.",
+     "kk": "Өзіңді және жобаларыңды типтік қауіптерден қорғау.",
+     "en": "Protect yourself and your projects from common threats."
+    },
+    "lessons": [
+     {
+      "n": "9.1",
+      "title": {
+       "ru": "Пароли и двухфакторная защита",
+       "kk": "Құпиясөздер және екі факторлы қорғаныс",
+       "en": "Passwords and two-factor protection"
+      }
+     },
+     {
+      "n": "9.2",
+      "title": {
+       "ru": "Фишинг и социальная инженерия",
+       "kk": "Фишинг және әлеуметтік инженерия",
+       "en": "Phishing and social engineering"
+      }
+     },
+     {
+      "n": "9.3",
+      "title": {
+       "ru": "Безопасность сайта: ввод данных",
+       "kk": "Сайт қауіпсіздігі: деректерді енгізу",
+       "en": "Website security: user input"
+      }
+     },
+     {
+      "n": "9.4",
+      "title": {
+       "ru": "Секреты и ключи",
+       "kk": "Құпиялар мен кілттер",
+       "en": "Secrets and keys"
+      }
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "title": {
+     "ru": "Цифровой продукт: от идеи до публикации",
+     "kk": "Цифрлық өнім: идеядан жариялауға дейін",
+     "en": "Digital product: from idea to launch"
+    },
+    "goal": {
+     "ru": "Собрать знания в продукт и подготовить итоговый проект.",
+     "kk": "Білімді өнімге жинап, қорытынды жобаны дайындау.",
+     "en": "Turn your knowledge into a product and prepare the final project."
+    },
+    "lessons": [
+     {
+      "n": "10.1",
+      "title": {
+       "ru": "Идея и пользователь продукта",
+       "kk": "Өнім идеясы және пайдаланушысы",
+       "en": "Product idea and user"
+      }
+     },
+     {
+      "n": "10.2",
+      "title": {
+       "ru": "Прототип",
+       "kk": "Прототип",
+       "en": "Prototype"
+      }
+     },
+     {
+      "n": "10.3",
+      "title": {
+       "ru": "Публикация учебного сайта",
+       "kk": "Оқу сайтын жариялау",
+       "en": "Publishing the practice website"
+      }
+     },
+     {
+      "n": "10.4",
+      "title": {
+       "ru": "Подготовка итогового проекта",
+       "kk": "Қорытынды жобаны дайындау",
+       "en": "Preparing the final project"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "finwise",
+  "name": "FinWise",
+  "goal": {
+   "ru": "Научить управлять личными деньгами в повседневных ситуациях: бюджет, накопления, кредиты, риски и защита от мошенников.",
+   "kk": "Күнделікті жағдайларда жеке ақшаны басқаруды үйрету: бюджет, жинақ, несие, тәуекелдер және алаяқтардан қорғану.",
+   "en": "Teach how to manage personal money in everyday situations: budgeting, savings, loans, risks and protection from fraud."
+  },
+  "sections": [
+   {
+    "id": "A",
+    "title": {
+     "ru": "Личные финансы",
+     "kk": "Жеке қаржы",
+     "en": "Personal finance"
+    },
+    "modules": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "id": "B",
+    "title": {
+     "ru": "Финансовые институты",
+     "kk": "Қаржы институттары",
+     "en": "Financial institutions"
+    },
+    "modules": [
+     5,
+     6
+    ]
+   },
+   {
+    "id": "C",
+    "title": {
+     "ru": "Рост и защита денег",
+     "kk": "Ақшаның өсуі мен қорғалуы",
+     "en": "Growing and protecting money"
+    },
+    "modules": [
+     7,
+     8,
+     9
+    ]
+   }
+  ],
+  "modules": [
+   {
+    "n": 1,
+    "title": {
+     "ru": "Деньги и финансовые цели",
+     "kk": "Ақша және қаржылық мақсаттар",
+     "en": "Money and financial goals"
+    },
+    "goal": {
+     "ru": "Понимать роль денег и ставить измеримые цели.",
+     "kk": "Ақшаның рөлін түсіну және өлшенетін мақсаттар қою.",
+     "en": "Understand the role of money and set measurable goals."
+    },
+    "lessons": [
+     {
+      "n": "1.1",
+      "title": {
+       "ru": "Что такое деньги и инфляция",
+       "kk": "Ақша және инфляция деген не",
+       "en": "What money and inflation are"
+      }
+     },
+     {
+      "n": "1.2",
+      "title": {
+       "ru": "Финансовые цели SMART",
+       "kk": "SMART қаржылық мақсаттары",
+       "en": "SMART financial goals"
+      }
+     },
+     {
+      "n": "1.3",
+      "title": {
+       "ru": "Потребности и желания",
+       "kk": "Қажеттіліктер мен қалаулар",
+       "en": "Needs and wants"
+      }
+     },
+     {
+      "n": "1.4",
+      "title": {
+       "ru": "Финансовая отправная точка",
+       "kk": "Қаржылық бастапқы нүкте",
+       "en": "Your financial starting point"
+      }
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "title": {
+     "ru": "Доходы и личный бюджет",
+     "kk": "Табыс және жеке бюджет",
+     "en": "Income and personal budget"
+    },
+    "goal": {
+     "ru": "Составлять бюджет и видеть свой денежный поток.",
+     "kk": "Бюджет құру және өз ақша ағынын көру.",
+     "en": "Build a budget and see your cash flow."
+    },
+    "lessons": [
+     {
+      "n": "2.1",
+      "title": {
+       "ru": "Виды доходов",
+       "kk": "Табыс түрлері",
+       "en": "Types of income"
+      }
+     },
+     {
+      "n": "2.2",
+      "title": {
+       "ru": "Бюджет: доходы минус расходы",
+       "kk": "Бюджет: табыс минус шығыс",
+       "en": "Budget: income minus expenses"
+      }
+     },
+     {
+      "n": "2.3",
+      "title": {
+       "ru": "Методы бюджета",
+       "kk": "Бюджет әдістері",
+       "en": "Budgeting methods"
+      }
+     },
+     {
+      "n": "2.4",
+      "title": {
+       "ru": "Учёт и пересмотр бюджета",
+       "kk": "Бюджетті есепке алу және қайта қарау",
+       "en": "Tracking and reviewing a budget"
+      }
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "title": {
+     "ru": "Расходы и финансовые привычки",
+     "kk": "Шығыстар және қаржылық әдеттер",
+     "en": "Spending and financial habits"
+    },
+    "goal": {
+     "ru": "Сокращать лишние траты без ухудшения жизни.",
+     "kk": "Өмір сапасын төмендетпей артық шығынды азайту.",
+     "en": "Cut unnecessary spending without lowering your quality of life."
+    },
+    "lessons": [
+     {
+      "n": "3.1",
+      "title": {
+       "ru": "Куда уходят деньги",
+       "kk": "Ақша қайда кетеді",
+       "en": "Where the money goes"
+      }
+     },
+     {
+      "n": "3.2",
+      "title": {
+       "ru": "Импульсивные покупки",
+       "kk": "Импульсивті сатып алулар",
+       "en": "Impulse purchases"
+      }
+     },
+     {
+      "n": "3.3",
+      "title": {
+       "ru": "Подписки и регулярные платежи",
+       "kk": "Жазылымдар және тұрақты төлемдер",
+       "en": "Subscriptions and recurring payments"
+      }
+     },
+     {
+      "n": "3.4",
+      "title": {
+       "ru": "Крупная покупка",
+       "kk": "Ірі сатып алу",
+       "en": "A major purchase"
+      }
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "title": {
+     "ru": "Накопления и финансовая подушка",
+     "kk": "Жинақ және қаржылық қор",
+     "en": "Savings and an emergency fund"
+    },
+    "goal": {
+     "ru": "Создавать резерв и копить на цели.",
+     "kk": "Резерв құру және мақсатқа ақша жинау.",
+     "en": "Build a reserve and save for goals."
+    },
+    "lessons": [
+     {
+      "n": "4.1",
+      "title": {
+       "ru": "Зачем нужна подушка безопасности",
+       "kk": "Қауіпсіздік қоры не үшін керек",
+       "en": "Why you need an emergency fund"
+      }
+     },
+     {
+      "n": "4.2",
+      "title": {
+       "ru": "Правило «сначала заплати себе»",
+       "kk": "«Алдымен өзіңе төле» ережесі",
+       "en": "The “pay yourself first” rule"
+      }
+     },
+     {
+      "n": "4.3",
+      "title": {
+       "ru": "Простой и сложный процент",
+       "kk": "Жай және күрделі пайыз",
+       "en": "Simple and compound interest"
+      }
+     },
+     {
+      "n": "4.4",
+      "title": {
+       "ru": "План накоплений на цель",
+       "kk": "Мақсатқа жинақ жоспары",
+       "en": "A savings plan for a goal"
+      }
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "title": {
+     "ru": "Банковская система и продукты",
+     "kk": "Банк жүйесі және өнімдері",
+     "en": "The banking system and products"
+    },
+    "goal": {
+     "ru": "Понимать, как работают банки и их продукты.",
+     "kk": "Банктер мен олардың өнімдері қалай жұмыс істейтінін түсіну.",
+     "en": "Understand how banks and their products work."
+    },
+    "lessons": [
+     {
+      "n": "5.1",
+      "title": {
+       "ru": "Как устроена банковская система",
+       "kk": "Банк жүйесі қалай құрылған",
+       "en": "How the banking system works"
+      }
+     },
+     {
+      "n": "5.2",
+      "title": {
+       "ru": "Карты и счета",
+       "kk": "Карталар мен шоттар",
+       "en": "Cards and accounts"
+      }
+     },
+     {
+      "n": "5.3",
+      "title": {
+       "ru": "Вклады",
+       "kk": "Депозиттер",
+       "en": "Deposits"
+      }
+     },
+     {
+      "n": "5.4",
+      "title": {
+       "ru": "Комиссии и мелкий шрифт",
+       "kk": "Комиссиялар және ұсақ шрифт",
+       "en": "Fees and the fine print"
+      }
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "title": {
+     "ru": "Кредиты и обязательства",
+     "kk": "Несиелер және міндеттемелер",
+     "en": "Loans and obligations"
+    },
+    "goal": {
+     "ru": "Брать кредит осознанно или отказываться от него.",
+     "kk": "Несиені саналы түрде алу немесе одан бас тарту.",
+     "en": "Take a loan consciously — or decide against it."
+    },
+    "lessons": [
+     {
+      "n": "6.1",
+      "title": {
+       "ru": "Что такое кредит и ставка",
+       "kk": "Несие және мөлшерлеме деген не",
+       "en": "What a loan and an interest rate are"
+      }
+     },
+     {
+      "n": "6.2",
+      "title": {
+       "ru": "Переплата и график платежей",
+       "kk": "Артық төлем және төлем кестесі",
+       "en": "Overpayment and the payment schedule"
+      }
+     },
+     {
+      "n": "6.3",
+      "title": {
+       "ru": "Кредитная нагрузка",
+       "kk": "Несие жүктемесі",
+       "en": "Debt burden"
+      }
+     },
+     {
+      "n": "6.4",
+      "title": {
+       "ru": "Выход из долгов",
+       "kk": "Қарыздан шығу",
+       "en": "Getting out of debt"
+      }
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "title": {
+     "ru": "Основы инвестирования (учебно)",
+     "kk": "Инвестициялау негіздері (оқу мақсатында)",
+     "en": "Investing basics (educational)"
+    },
+    "goal": {
+     "ru": "Понимать принципы риска, доходности и диверсификации. Без рекомендаций и обещаний доходности.",
+     "kk": "Тәуекел, табыстылық және әртараптандыру қағидаттарын түсіну. Ұсыныстарсыз және табыс уәдесінсіз.",
+     "en": "Understand the principles of risk, return and diversification. No recommendations and no promised returns."
+    },
+    "lessons": [
+     {
+      "n": "7.1",
+      "title": {
+       "ru": "Риск и доходность",
+       "kk": "Тәуекел және табыстылық",
+       "en": "Risk and return"
+      }
+     },
+     {
+      "n": "7.2",
+      "title": {
+       "ru": "Классы активов",
+       "kk": "Активтер сыныптары",
+       "en": "Asset classes"
+      }
+     },
+     {
+      "n": "7.3",
+      "title": {
+       "ru": "Диверсификация",
+       "kk": "Әртараптандыру",
+       "en": "Diversification"
+      }
+     },
+     {
+      "n": "7.4",
+      "title": {
+       "ru": "Признаки сомнительных предложений",
+       "kk": "Күмәнді ұсыныстардың белгілері",
+       "en": "Signs of dubious offers"
+      }
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "title": {
+     "ru": "Финансовые риски и страхование",
+     "kk": "Қаржылық тәуекелдер және сақтандыру",
+     "en": "Financial risks and insurance"
+    },
+    "goal": {
+     "ru": "Оценивать риски и способы защиты.",
+     "kk": "Тәуекелдерді және қорғану тәсілдерін бағалау.",
+     "en": "Assess risks and ways to protect yourself."
+    },
+    "lessons": [
+     {
+      "n": "8.1",
+      "title": {
+       "ru": "Какие бывают финансовые риски",
+       "kk": "Қаржылық тәуекелдердің түрлері",
+       "en": "Types of financial risk"
+      }
+     },
+     {
+      "n": "8.2",
+      "title": {
+       "ru": "Страхование: как работает",
+       "kk": "Сақтандыру: қалай жұмыс істейді",
+       "en": "Insurance: how it works"
+      }
+     },
+     {
+      "n": "8.3",
+      "title": {
+       "ru": "Риск потери дохода",
+       "kk": "Табысты жоғалту тәуекелі",
+       "en": "Risk of losing income"
+      }
+     },
+     {
+      "n": "8.4",
+      "title": {
+       "ru": "Финансовая устойчивость",
+       "kk": "Қаржылық тұрақтылық",
+       "en": "Financial resilience"
+      }
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "title": {
+     "ru": "Защита денег и финансовый план",
+     "kk": "Ақшаны қорғау және қаржылық жоспар",
+     "en": "Protecting money and a financial plan"
+    },
+    "goal": {
+     "ru": "Защищаться от мошенников и собрать финансовый план.",
+     "kk": "Алаяқтардан қорғану және қаржылық жоспар құру.",
+     "en": "Protect yourself from fraudsters and build a financial plan."
+    },
+    "lessons": [
+     {
+      "n": "9.1",
+      "title": {
+       "ru": "Мошенничество: схемы",
+       "kk": "Алаяқтық: схемалар",
+       "en": "Fraud: common schemes"
+      }
+     },
+     {
+      "n": "9.2",
+      "title": {
+       "ru": "Цифровая безопасность платежей",
+       "kk": "Төлемдердің цифрлық қауіпсіздігі",
+       "en": "Digital payment security"
+      }
+     },
+     {
+      "n": "9.3",
+      "title": {
+       "ru": "Что делать, если обманули",
+       "kk": "Алданып қалсаң не істеу керек",
+       "en": "What to do if you’ve been scammed"
+      }
+     },
+     {
+      "n": "9.4",
+      "title": {
+       "ru": "Сборка финансового плана",
+       "kk": "Қаржылық жоспарды құрастыру",
+       "en": "Putting together a financial plan"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bizcore",
+  "name": "BizCore",
+  "goal": {
+   "ru": "Провести ученика от предпринимательского мышления до цельного учебного бизнес-плана своей идеи.",
+   "kk": "Оқушыны кәсіпкерлік ойлаудан өз идеясының тұтас оқу бизнес-жоспарына дейін жеткізу.",
+   "en": "Take learners from an entrepreneurial mindset to a complete practice business plan for their own idea."
+  },
+  "sections": [
+   {
+    "id": "A",
+    "title": {
+     "ru": "Мышление и идея",
+     "kk": "Ойлау және идея",
+     "en": "Mindset and idea"
+    },
+    "modules": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "B",
+    "title": {
+     "ru": "Клиент, рынок, продукт",
+     "kk": "Клиент, нарық, өнім",
+     "en": "Customer, market, product"
+    },
+    "modules": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "id": "C",
+    "title": {
+     "ru": "Деньги, маркетинг, продажи",
+     "kk": "Ақша, маркетинг, сату",
+     "en": "Money, marketing, sales"
+    },
+    "modules": [
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "id": "D",
+    "title": {
+     "ru": "Запуск и развитие",
+     "kk": "Іске қосу және даму",
+     "en": "Launch and growth"
+    },
+    "modules": [
+     9,
+     10
+    ]
+   }
+  ],
+  "modules": [
+   {
+    "n": 1,
+    "title": {
+     "ru": "Бизнес и предпринимательское мышление",
+     "kk": "Бизнес және кәсіпкерлік ойлау",
+     "en": "Business and the entrepreneurial mindset"
+    },
+    "goal": {
+     "ru": "Понимать, что такое бизнес и как думает предприниматель.",
+     "kk": "Бизнес деген не және кәсіпкер қалай ойлайтынын түсіну.",
+     "en": "Understand what a business is and how an entrepreneur thinks."
+    },
+    "lessons": [
+     {
+      "n": "1.1",
+      "title": {
+       "ru": "Что такое бизнес",
+       "kk": "Бизнес деген не",
+       "en": "What a business is"
+      }
+     },
+     {
+      "n": "1.2",
+      "title": {
+       "ru": "Предпринимательское мышление",
+       "kk": "Кәсіпкерлік ойлау",
+       "en": "Entrepreneurial thinking"
+      }
+     },
+     {
+      "n": "1.3",
+      "title": {
+       "ru": "Риск и ответственность",
+       "kk": "Тәуекел және жауапкершілік",
+       "en": "Risk and responsibility"
+      }
+     },
+     {
+      "n": "1.4",
+      "title": {
+       "ru": "Формы ведения бизнеса",
+       "kk": "Бизнес жүргізу нысандары",
+       "en": "Forms of doing business"
+      }
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "title": {
+     "ru": "Поиск и проверка идей",
+     "kk": "Идеяларды іздеу және тексеру",
+     "en": "Finding and testing ideas"
+    },
+    "goal": {
+     "ru": "Генерировать идеи и проверять их до вложений.",
+     "kk": "Идеялар ойлап табу және оларды қаражат салмай тұрып тексеру.",
+     "en": "Generate ideas and test them before investing."
+    },
+    "lessons": [
+     {
+      "n": "2.1",
+      "title": {
+       "ru": "Источники бизнес-идей",
+       "kk": "Бизнес-идеялардың көздері",
+       "en": "Sources of business ideas"
+      }
+     },
+     {
+      "n": "2.2",
+      "title": {
+       "ru": "Отбор идей",
+       "kk": "Идеяларды іріктеу",
+       "en": "Choosing ideas"
+      }
+     },
+     {
+      "n": "2.3",
+      "title": {
+       "ru": "Гипотезы",
+       "kk": "Гипотезалар",
+       "en": "Hypotheses"
+      }
+     },
+     {
+      "n": "2.4",
+      "title": {
+       "ru": "Быстрая проверка спроса",
+       "kk": "Сұранысты жылдам тексеру",
+       "en": "Quick demand testing"
+      }
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "title": {
+     "ru": "Исследование рынка и конкуренты",
+     "kk": "Нарықты зерттеу және бәсекелестер",
+     "en": "Market research and competitors"
+    },
+    "goal": {
+     "ru": "Понимать рынок и своё место на нём.",
+     "kk": "Нарықты және ондағы өз орныңды түсіну.",
+     "en": "Understand the market and your place in it."
+    },
+    "lessons": [
+     {
+      "n": "3.1",
+      "title": {
+       "ru": "Размер рынка",
+       "kk": "Нарық көлемі",
+       "en": "Market size"
+      }
+     },
+     {
+      "n": "3.2",
+      "title": {
+       "ru": "Конкуренты",
+       "kk": "Бәсекелестер",
+       "en": "Competitors"
+      }
+     },
+     {
+      "n": "3.3",
+      "title": {
+       "ru": "Анализ конкурентов",
+       "kk": "Бәсекелестерді талдау",
+       "en": "Competitor analysis"
+      }
+     },
+     {
+      "n": "3.4",
+      "title": {
+       "ru": "Позиционирование",
+       "kk": "Позициялау",
+       "en": "Positioning"
+      }
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "title": {
+     "ru": "Целевая аудитория и проблема клиента",
+     "kk": "Мақсатты аудитория және клиент мәселесі",
+     "en": "Target audience and the customer’s problem"
+    },
+    "goal": {
+     "ru": "Знать своего клиента и его задачу.",
+     "kk": "Өз клиентіңді және оның міндетін білу.",
+     "en": "Know your customer and their job to be done."
+    },
+    "lessons": [
+     {
+      "n": "4.1",
+      "title": {
+       "ru": "Сегменты клиентов",
+       "kk": "Клиент сегменттері",
+       "en": "Customer segments"
+      }
+     },
+     {
+      "n": "4.2",
+      "title": {
+       "ru": "Портрет клиента",
+       "kk": "Клиент портреті",
+       "en": "Customer profile"
+      }
+     },
+     {
+      "n": "4.3",
+      "title": {
+       "ru": "Интервью с клиентом",
+       "kk": "Клиентпен сұхбат",
+       "en": "Customer interviews"
+      }
+     },
+     {
+      "n": "4.4",
+      "title": {
+       "ru": "Выводы из интервью",
+       "kk": "Сұхбаттан қорытынды",
+       "en": "Insights from interviews"
+      }
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "title": {
+     "ru": "Продукт и ценностное предложение",
+     "kk": "Өнім және құндылық ұсынысы",
+     "en": "Product and value proposition"
+    },
+    "goal": {
+     "ru": "Создавать продукт, который решает проблему клиента.",
+     "kk": "Клиент мәселесін шешетін өнім жасау.",
+     "en": "Create a product that solves the customer’s problem."
+    },
+    "lessons": [
+     {
+      "n": "5.1",
+      "title": {
+       "ru": "Ценностное предложение",
+       "kk": "Құндылық ұсынысы",
+       "en": "Value proposition"
+      }
+     },
+     {
+      "n": "5.2",
+      "title": {
+       "ru": "Минимальный продукт",
+       "kk": "Ең аз өнім (MVP)",
+       "en": "Minimum viable product"
+      }
+     },
+     {
+      "n": "5.3",
+      "title": {
+       "ru": "Упаковка продукта",
+       "kk": "Өнімді қаптау",
+       "en": "Packaging the product"
+      }
+     },
+     {
+      "n": "5.4",
+      "title": {
+       "ru": "Обратная связь и улучшение",
+       "kk": "Кері байланыс және жақсарту",
+       "en": "Feedback and improvement"
+      }
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "title": {
+     "ru": "Экономика бизнеса",
+     "kk": "Бизнес экономикасы",
+     "en": "Business economics"
+    },
+    "goal": {
+     "ru": "Считать деньги бизнеса.",
+     "kk": "Бизнестің ақшасын есептеу.",
+     "en": "Do the numbers of a business."
+    },
+    "lessons": [
+     {
+      "n": "6.1",
+      "title": {
+       "ru": "Доходы, расходы, прибыль",
+       "kk": "Табыс, шығыс, пайда",
+       "en": "Revenue, costs, profit"
+      }
+     },
+     {
+      "n": "6.2",
+      "title": {
+       "ru": "Себестоимость",
+       "kk": "Өзіндік құн",
+       "en": "Cost of goods"
+      }
+     },
+     {
+      "n": "6.3",
+      "title": {
+       "ru": "Ценообразование",
+       "kk": "Баға белгілеу",
+       "en": "Pricing"
+      }
+     },
+     {
+      "n": "6.4",
+      "title": {
+       "ru": "Точка безубыточности",
+       "kk": "Залалсыздық нүктесі",
+       "en": "Break-even point"
+      }
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "title": {
+     "ru": "Маркетинг",
+     "kk": "Маркетинг",
+     "en": "Marketing"
+    },
+    "goal": {
+     "ru": "Привлекать клиентов осознанно.",
+     "kk": "Клиенттерді саналы түрде тарту.",
+     "en": "Attract customers deliberately."
+    },
+    "lessons": [
+     {
+      "n": "7.1",
+      "title": {
+       "ru": "Основы маркетинга",
+       "kk": "Маркетинг негіздері",
+       "en": "Marketing basics"
+      }
+     },
+     {
+      "n": "7.2",
+      "title": {
+       "ru": "Каналы продвижения",
+       "kk": "Жылжыту арналары",
+       "en": "Promotion channels"
+      }
+     },
+     {
+      "n": "7.3",
+      "title": {
+       "ru": "Контент и сообщение",
+       "kk": "Контент және хабарлама",
+       "en": "Content and message"
+      }
+     },
+     {
+      "n": "7.4",
+      "title": {
+       "ru": "Бюджет и метрики маркетинга",
+       "kk": "Маркетинг бюджеті мен метрикалары",
+       "en": "Marketing budget and metrics"
+      }
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "title": {
+     "ru": "Продажи",
+     "kk": "Сату",
+     "en": "Sales"
+    },
+    "goal": {
+     "ru": "Продавать честно и системно.",
+     "kk": "Адал және жүйелі сату.",
+     "en": "Sell honestly and systematically."
+    },
+    "lessons": [
+     {
+      "n": "8.1",
+      "title": {
+       "ru": "Процесс продажи",
+       "kk": "Сату үдерісі",
+       "en": "The sales process"
+      }
+     },
+     {
+      "n": "8.2",
+      "title": {
+       "ru": "Работа с возражениями",
+       "kk": "Қарсылықтармен жұмыс",
+       "en": "Handling objections"
+      }
+     },
+     {
+      "n": "8.3",
+      "title": {
+       "ru": "Учёт клиентов",
+       "kk": "Клиенттерді есепке алу",
+       "en": "Customer records"
+      }
+     },
+     {
+      "n": "8.4",
+      "title": {
+       "ru": "Повторные продажи и сервис",
+       "kk": "Қайталама сату және сервис",
+       "en": "Repeat sales and service"
+      }
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "title": {
+     "ru": "Бизнес-план и запуск",
+     "kk": "Бизнес-жоспар және іске қосу",
+     "en": "Business plan and launch"
+    },
+    "goal": {
+     "ru": "Собрать бизнес-план и план запуска.",
+     "kk": "Бизнес-жоспар мен іске қосу жоспарын құру.",
+     "en": "Put together a business plan and a launch plan."
+    },
+    "lessons": [
+     {
+      "n": "9.1",
+      "title": {
+       "ru": "Структура бизнес-плана",
+       "kk": "Бизнес-жоспардың құрылымы",
+       "en": "Business plan structure"
+      }
+     },
+     {
+      "n": "9.2",
+      "title": {
+       "ru": "Финансовая модель",
+       "kk": "Қаржылық модель",
+       "en": "Financial model"
+      }
+     },
+     {
+      "n": "9.3",
+      "title": {
+       "ru": "План запуска",
+       "kk": "Іске қосу жоспары",
+       "en": "Launch plan"
+      }
+     },
+     {
+      "n": "9.4",
+      "title": {
+       "ru": "Риски и план Б",
+       "kk": "Тәуекелдер және Б жоспары",
+       "en": "Risks and plan B"
+      }
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "title": {
+     "ru": "Организация и масштабирование",
+     "kk": "Ұйымдастыру және ауқымдау",
+     "en": "Organization and scaling"
+    },
+    "goal": {
+     "ru": "Понимать рост бизнеса.",
+     "kk": "Бизнестің өсуін түсіну.",
+     "en": "Understand how a business grows."
+    },
+    "lessons": [
+     {
+      "n": "10.1",
+      "title": {
+       "ru": "Процессы и делегирование",
+       "kk": "Процестер және өкілеттік беру",
+       "en": "Processes and delegation"
+      }
+     },
+     {
+      "n": "10.2",
+      "title": {
+       "ru": "Команда",
+       "kk": "Команда",
+       "en": "Team"
+      }
+     },
+     {
+      "n": "10.3",
+      "title": {
+       "ru": "Метрики роста",
+       "kk": "Өсу метрикалары",
+       "en": "Growth metrics"
+      }
+     },
+     {
+      "n": "10.4",
+      "title": {
+       "ru": "Подготовка итогового проекта",
+       "kk": "Қорытынды жобаны дайындау",
+       "en": "Preparing the final project"
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

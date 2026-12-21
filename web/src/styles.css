@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "../../design/tokens.css";
+
+@theme { --font-sans: "Inter Variable", "Inter", system-ui, sans-serif; --color-ink: #242824; --color-paper: #F7F7F2; --color-line: #E3E5DF; }
+
+@layer base {
+  html { background: var(--color-ivory); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+  body { font-family: var(--font-sans); font-feature-settings: "cv11", "ss01"; }
+  ::selection { background: color-mix(in oklab, var(--color-lavender) 35%, transparent); }
+  h1, h2, h3 { letter-spacing: -0.02em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
