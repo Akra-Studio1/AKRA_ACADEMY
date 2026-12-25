@@ -13,3 +13,11 @@ export type Order = { id: string; code: string; course: string; name: string; at
 export type Orders = { pay: { phone?: string; name?: string; note?: string } | null; orders: Order[] };
 export type Quote = { course_id: string; base: number; percent: number; final: number; cap: number; earned: number; earned_used: boolean; promo: number; promo_used: boolean; promo_error: string | null; months: number; sales_open: boolean };
 export type HistoryData = { days: Record<string, number>; events: { at: string; source: "task" | "achievement" | "manual"; amount: number; note: string | null; kind: "video" | "interactive" | "practice" | "recap" | null; lesson: LessonRef | null; name: string | null }[] };
+export type Question = { type: "single" | "multi" | "order" | "match" | "number" | "text" | "check" | "open"; q: string; options?: string[]; right?: string[]; code?: string; min?: number; unit?: string };
+export type TaskKind = "video" | "interactive" | "practice" | "recap";
+export type LessonTask = { id: string; kind: TaskKind; ap: number; required: boolean; title: string | null; questions: Question[] | null; pass: number; at: number | null; got: boolean; skipped: boolean; attempts: number; best: number | null };
+export type LessonData = { id: string; n: string; title: string; goal: string | null; course: { id: string; name: string }; module: { n: number; title: string }; prev: LessonRef | null; next: LessonRef | null; state: "ok" | "no_access" | "not_ready" | "lang_missing"; langs?: ("ru" | "kk" | "en")[]; lang: "ru" | "kk" | "en";
+  version: string; body: string | null; video_ref: string; subtitles_ref: string | null; duration: number; position: number; position_at: string | null; watched: number; video_done: boolean; done: boolean; tasks: LessonTask[] };
+export type NewAch = { id: string; no: number; rarity: RarityId; icon: string; ap: number; name: string | null };
+export type Verdict = { passed: boolean; score: number; max: number; results: boolean[]; attempt: number; ap: number; hint: string | null; explanation: string | null; lesson_completed: boolean; achievements: NewAch[] };
+export type Beat = { accepted: boolean; watched_seconds: number; confirmed_50: boolean; ap: number; lesson_completed: boolean; achievements: NewAch[] };

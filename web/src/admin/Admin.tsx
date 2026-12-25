@@ -12,7 +12,7 @@ import { Card, Field, field, Note, Skeleton } from "@/shared/ui/kit";
 import { Logo } from "@/layout/Layout";
 import type { OwnerDash } from "./types";
 
-const Overview = lazy(() => import("./Overview")), Orders = lazy(() => import("./Orders")), Students = lazy(() => import("./Students")), Student = lazy(() => import("./Students").then((m) => ({ default: m.Student }))), Courses = lazy(() => import("./Courses")), Promo = lazy(() => import("./Promo")), AdminSettings = lazy(() => import("./Settings"));
+const Overview = lazy(() => import("./Overview")), Orders = lazy(() => import("./Orders")), Students = lazy(() => import("./Students")), Student = lazy(() => import("./Students").then((m) => ({ default: m.Student }))), Courses = lazy(() => import("./Courses")), Promo = lazy(() => import("./Promo")), AdminSettings = lazy(() => import("./Settings")), LessonEditor = lazy(() => import("./Lesson"));
 
 export default function Admin() {
   const { ready, owner, mfa } = useAuth();
@@ -26,7 +26,7 @@ function Panel() {
   return <Shell id="admin-nav" items={[...items, { to: "/app", label: "Кабинет ученика", icon: House, end: true }]} tabs={items.slice(0, 4)} foot={<FootBtn icon={ShieldCheck} onClick={() => void signOut()}>Выйти</FootBtn>}>
     <Routes>
       <Route index element={<Overview d={d} />} /><Route path="orders" element={<Orders onChange={d.reload} />} /><Route path="students" element={<Students />} /><Route path="students/:id" element={<Student />} />
-      <Route path="courses" element={<Courses d={d} />} /><Route path="promo" element={<Promo />} /><Route path="settings" element={<AdminSettings />} /><Route path="*" element={<Navigate to="/admin" replace />} />
+      <Route path="courses" element={<Courses d={d} />} /><Route path="lessons/:id" element={<LessonEditor />} /><Route path="promo" element={<Promo />} /><Route path="settings" element={<AdminSettings />} /><Route path="*" element={<Navigate to="/admin" replace />} />
     </Routes></Shell>;
 }
 

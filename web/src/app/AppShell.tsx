@@ -11,6 +11,7 @@ import { LangSwitch, Logo } from "@/layout/Layout";
 import Loader from "@/shared/ui/kokonut/loader";
 import { t as tr } from "@/shared/motion/presets";
 import { cn } from "@/lib/cn";
+import { RewardsProvider } from "./lesson/Rewards";
 
 export type NavItem = { to: string; label: string; icon: LucideIcon; badge?: number; end?: boolean };
 export function SideNav({ items, id }: { items: NavItem[]; id: string }) {
@@ -51,5 +52,5 @@ export default function AppShell() {
   const { a } = useApp(), { ui, setUi, learn, setLearn, t } = useI18n(), { owner, signOut } = useAuth();
   const items: NavItem[] = [{ to: "/app", label: a.home, icon: House, end: true }, { to: "/app/courses", label: a.courses, icon: BookOpen }, { to: "/app/history", label: a.history, icon: History }, { to: "/app/payments", label: a.payments, icon: CreditCard }, { to: "/app/settings", label: a.settings, icon: Settings }];
   return <Shell id="app-nav" items={owner ? [...items, { to: "/admin", label: a.admin, icon: ShieldCheck }] : items} tabs={items.filter((_, i) => i < 4)}
-    foot={<><div className="flex flex-wrap items-center gap-3 px-2"><LangSwitch label={t.lang_ui} value={ui} onChange={setUi} icon={Globe} /><LangSwitch label={t.lang_learn} value={learn} onChange={setLearn} icon={GraduationCap} /></div><FootBtn icon={LogOut} onClick={() => void signOut()}>{a.logout}</FootBtn></>}><Outlet /></Shell>;
+    foot={<><div className="flex flex-wrap items-center gap-3 px-2"><LangSwitch label={t.lang_ui} value={ui} onChange={setUi} icon={Globe} /><LangSwitch label={t.lang_learn} value={learn} onChange={setLearn} icon={GraduationCap} /></div><FootBtn icon={LogOut} onClick={() => void signOut()}>{a.logout}</FootBtn></>}><RewardsProvider><Outlet /></RewardsProvider></Shell>;
 }

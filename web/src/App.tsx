@@ -10,7 +10,7 @@ import Loader from "@/shared/ui/kokonut/loader";
 
 // Кабинет и админка грузятся отдельно: гость сайта их код не скачивает.
 const AppShell = lazy(() => import("@/app/AppShell")), Dashboard = lazy(() => import("@/app/Dashboard")), MyCourses = lazy(() => import("@/app/Courses")), History = lazy(() => import("@/app/History")), Settings = lazy(() => import("@/app/Settings")), Payments = lazy(() => import("@/app/Payments"));
-const CourseView = lazy(() => import("@/app/Courses").then((m) => ({ default: m.CourseView }))), Buy = lazy(() => import("@/app/Payments").then((m) => ({ default: m.Buy }))), Admin = lazy(() => import("@/admin/Admin"));
+const CourseView = lazy(() => import("@/app/Courses").then((m) => ({ default: m.CourseView }))), Buy = lazy(() => import("@/app/Payments").then((m) => ({ default: m.Buy }))), Admin = lazy(() => import("@/admin/Admin")), Lesson = lazy(() => import("@/app/lesson/Lesson"));
 
 function ScrollTop() {
   // Якорь раздела передаётся как ?s=how: так ссылка работает и в предпросмотре с адресами через #
@@ -37,6 +37,7 @@ export default function App() {
           <Route index element={<Dashboard />} />
           <Route path="courses" element={<MyCourses />} />
           <Route path="courses/:slug" element={<CourseView />} />
+          <Route path="lesson/:id" element={<Lesson />} />
           <Route path="buy/:slug" element={<Buy />} />
           <Route path="payments" element={<Payments />} />
           <Route path="history" element={<History />} />

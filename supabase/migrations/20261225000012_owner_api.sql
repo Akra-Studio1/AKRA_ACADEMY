@@ -100,7 +100,7 @@ begin
       'visuals', v.visuals_ref is not null,
       'langs', (select jsonb_object_agg(l, jsonb_build_object(
           'script', (select jsonb_array_length(scenes) from lesson_scripts where lesson_version_id = v.id and lang = l), 'script_sec', (select sum((s ->> 'sec')::int) from lesson_scripts x, jsonb_array_elements(x.scenes) s where x.lesson_version_id = v.id and x.lang = l),
-          'voice', t.voice_ref is not null, 'video', t.video_ref is not null, 'sec', t.duration_sec,
+          'voice', t.voice_ref is not null or t.video_ref is not null, 'video', t.video_ref is not null, 'sec', t.duration_sec,
           'tasks', (select count(*) from tasks k join task_translations tt on tt.task_id = k.id and tt.lang = l join task_keys kk on kk.task_id = k.id where k.lesson_id = i.lesson_id and k.kind <> 'video'),
           'cues', (select count(*) from lesson_interactions where lesson_version_id = v.id and lang = l)))
         from unnest(enum_range(null::public.lang_code)) l left join lesson_version_translations t on t.lesson_version_id = v.id and t.lang = l)) order by c.sort_order, i.ord), '[]'::jsonb)

@@ -124,7 +124,7 @@ begin
   if not found then return base || jsonb_build_object('state', 'lang_missing', 'langs', langs); end if;     -- язык не подменяем (LANG-A1)
   select * into h from public.video_heartbeats where user_id = uid and lesson_version_id = v.id;
   return base || jsonb_build_object('state', 'ok', 'version', v.id, 'lang', lng, 'langs', langs, 'title', t.title, 'goal', t.goal, 'body', t.body, 'video_ref', t.video_ref, 'subtitles_ref', t.subtitles_ref,
-    'duration', coalesce(t.duration_sec, v.video_duration_sec), 'position', coalesce(h.position_sec, 0), 'watched', coalesce(h.watched_sec, 0), 'video_done', h.reached_50_at is not null,
+    'duration', coalesce(t.duration_sec, v.video_duration_sec), 'position', coalesce(h.position_sec, 0), 'position_at', h.last_received_at, 'watched', coalesce(h.watched_sec, 0), 'video_done', h.reached_50_at is not null,
     'done', exists (select 1 from lesson_completions where user_id = uid and lesson_id = p_lesson),
     'tasks', (select coalesce(jsonb_agg(jsonb_build_object('id', k.id, 'kind', k.kind, 'ap', k.ap_value, 'required', k.is_required_for_completion, 'title', x.title, 'questions', x.questions, 'pass', k.pass_percent,
           'at', (select at_sec from lesson_interactions where lesson_version_id = v.id and lang = lng and task_id = k.id),
