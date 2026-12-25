@@ -5,6 +5,7 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import * as Lucide from "lucide-react";
 import { At, Bg, C, FONT, H, Ic, Path, Tag, Tile, Txt, W, inOut, k, pop, wave } from "./engine";
 import { Phone } from "./art";
+import { ART } from "./scenes";
 
 export type Vis = { k: string; arg: string; items: string[]; rows: string[]; t: number[]; from: number; to: number };
 export type AutoScene = { type: string; title: string; vis: Vis[] };
@@ -52,7 +53,8 @@ const If = ({ v, f, dark, p }: V) => { const [q = "", a = "", b = ""] = v.items.
 /** Цикл: вопрос → тело → назад к вопросу; «нет» выводит наружу. */
 const Loop = ({ v, f, dark, p }: V) => { const [q = "", a = "", b = ""] = v.items.map((s) => item(s).text), c = dark ? C.muteD : C.ink, st = v.t[1]! + 14, cyc = Math.max(0, f - st), z = (cyc % 75) / 75, n = Math.floor(cyc / 75), pos = z < 0.5 ? [660 + (z / 0.5) * 520, 430] : z < 0.62 ? [1180 + ((z - 0.5) / 0.12) * 240, 430 + ((z - 0.5) / 0.12) * 260] : z < 0.88 ? [1420 - ((z - 0.62) / 0.26) * 860, 760] : [560, 760 - ((z - 0.88) / 0.12) * 200]; return <><Path d="M794 400H1100" p={k(f, v.t[1]! - 8, v.t[1]! + 8)} color={c} w={7} head /><Path d="M1420 480V730Q1420 770 1380 770H600Q560 770 560 730V646" p={k(f, v.t[1]! + 6, v.t[1]! + 26)} color={C.gold} w={9} head /><Path d="M326 400H190V860" p={k(f, v.t[2]! - 8, v.t[2]! + 8)} color={c} w={7} head /><Rhomb x={560} y={400} p={p(0)} text={q} dark={dark} /><Leaf x={1420} y={400} p={p(1) * (1 + 0.05 * Math.max(0, Math.sin(z * Math.PI * 2)))} text={a} tone={C.sageD} /><Txt x={920} y={352} size={46} weight={700} color={dark ? "#A9C3B0" : C.sageD} at={v.t[1]! - 4}>да</Txt><Txt x={250} y={352} size={46} weight={700} color={dark ? "#C3B6DA" : C.lavD} at={v.t[2]! - 4}>нет</Txt><Leaf x={360} y={930} w={460} p={p(2)} text={b} tone={C.lavD} />{cyc > 0 && <><At x={pos[0]!} y={pos[1]!} w={38} h={38} style={{ borderRadius: 19, background: C.red, border: "4px solid #fff" }} /><Tag x={990} y={860} p={1} bg={C.char2} size={38}>проход {n + 1}</Tag></>}</>; };
 
-const MAP: Record<string, React.FC<V>> = { big: Big, tiles: Tiles, icon: Icon, vs: Vs, steps: Steps, flow: Flow, code: Code, bars: Bars, line: Line, split: Split, calc: Calc, table: TableV, chat: Chat, sms: Sms, doc: Doc, check: Check, quote: Quote, funnel: Funnel, grid: Grid, map: MapV, page: Page, scale: Scale, timeline: Timeline, tree: Tree, if: If, loop: Loop };
+const Art = ({ v, f, dark }: V) => { const X = ART[v.items[0]!.split(" ")[0]!]; return X ? <X f={f} t={v.t} items={[v.items[0]!.split(" ").slice(1).join(" "), ...v.items.slice(1)]} dark={dark} /> : null; };
+const MAP: Record<string, React.FC<V>> = { art: Art, big: Big, tiles: Tiles, icon: Icon, vs: Vs, steps: Steps, flow: Flow, code: Code, bars: Bars, line: Line, split: Split, calc: Calc, table: TableV, chat: Chat, sms: Sms, doc: Doc, check: Check, quote: Quote, funnel: Funnel, grid: Grid, map: MapV, page: Page, scale: Scale, timeline: Timeline, tree: Tree, if: If, loop: Loop };
 export const isDark = (type: string) => type === "hook" || type === "demo";
 export function Auto({ scene }: { scene: AutoScene }) {
   const f = useCurrentFrame(), dark = isDark(scene.type);

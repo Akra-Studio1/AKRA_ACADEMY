@@ -19,7 +19,7 @@ def calc(s):                                               # «40 000 × 12 = 48
     if "%" in s: return None if any(abs(v[0] - x) > max(1, abs(x)) * 1.0 for x in v[1:]) and all(abs(v[0] * k - v[-1]) > abs(v[-1]) * 0.006 for k in (1, 100, 0.01)) and False else None
     return all(abs(v[0] - x) <= max(0.005, abs(x) * p) for x in v[1:])
 def check(f):
-    E, W = [], []; L = load(f); ch = sum(len(T.plain(x)) for s in L["scenes"] for x in s["say"]); pos, cues = T.build(C, f.stem); d = json.load(open(f"{C}/video/build/{f.stem}/lesson.json")); tl = json.load(open(f"{C}/video/build/{f.stem}/timeline.json"))
+    E, W = [], []; L = load(f); ch = sum(len(T.plain(x)) for s in L["scenes"] for x in s["say"]); pos, cues = T.build(C, f"{f.parent.name}/{f.stem}"); d = json.load(open(f"{C}/video/build/{f.parent.name}/{f.stem}/lesson.json")); tl = json.load(open(f"{C}/video/build/{f.parent.name}/{f.stem}/timeline.json"))
     if not 6.8 <= pos / 1800 <= 10.2: W.append(f"длина {pos / 1800:.1f} мин")
     kinds = collections.Counter(t["kind"] for t in L["tasks"])
     if kinds["interactive"] not in (2, 3) or kinds["practice"] != 1 or kinds["recap"] != 1: E.append(f"задания: {dict(kinds)}")
@@ -61,7 +61,7 @@ def check(f):
                 except Exception as x: print(f"{type(x).__name__}", file=o)
                 got = o.getvalue().rstrip().split("\n")
                 if [g.rstrip() for g in got] != want and not any("Error" in w for w in want): E.append(f"сц.{i} вывод кода: ждали {want}, вышло {got}")
-            more = [v["from"] + (v["to"] - v["from"]) * q for q in (0.3, 0.6)] if k == "code" else list(range(v["from"], v["to"], 150)) if k in ("loop", "flow", "icon") else []   # здесь движение не прекращается
+            more = [v["from"] + (v["to"] - v["from"]) * q for q in (0.3, 0.6)] if k == "code" else list(range(v["from"], v["to"], 150)) if k in ("loop", "flow", "icon", "art") else []   # здесь движение не прекращается
             ev += [(tl["scenes"][i]["from"] + t) / 30 for t in v["t"] + more]
     ev = sorted(ev + [pos / 30]); gaps = [(b - a, a) for a, b in zip(ev, ev[1:]) if b - a > 13 and not tl["title"]["from"] / 30 - 11 < a < tl["title"]["from"] / 30]
     for g, a in gaps[:6]: W.append(f"{int(a // 60)}:{int(a % 60):02d} — {g:.0f} с без движения")

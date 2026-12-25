@@ -19,6 +19,7 @@ def parts(v):                                              # элементы к
         for s in it[:2]:
             x = label(s); h, _, rest = x.partition(":"); out += [h] + [y.strip() for y in rest.split(";") if y.strip()]
         return out
+    if k == "art": return [""] + [x.rsplit(":", 1)[0] for x in it[1:]]
     if k == "grid": return ["", (it + [""])[1]]
     if k == "scale": return [label(x) for x in it[:2]]
     if k in ("line", "map"): return [""] + [x.lstrip("!").split(":")[0] for x in it[1:]]
@@ -94,6 +95,6 @@ def build(C, ID, vo=None):
     for a, b, t in subs:
         p, total, x = split(t), len(t), a
         for q in p: y = min(b, x + (b - a) * len(q) / total) if q is not p[-1] else b; v += [f"{ts(x)} --> {ts(y)}", q, ""]; x = y
-    W(f"{ID}.{L['lang']}.vtt", "\n".join(v)); return pos, cues
+    W(f"{ID.split(chr(47))[-1]}.{L["lang"]}.vtt", "\n".join(v)); return pos, cues
 if __name__ == "__main__":
     pos, cues = build(os.environ["AKRA_CONTENT"], sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None); print(f"{pos} кадров, {pos / FPS / 60:.2f} мин; задания: {cues}")
