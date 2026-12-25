@@ -1,5 +1,5 @@
 // Редактор урока: видео по языкам, моменты интерактивов, задания, сценарий, конспект и публикация с проверкой готовности на сервере.
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { ArrowLeft, ArrowRight, ChevronDown, Clock3, Plus, Trash2, Upload } from "lucide-react";
 import { useRpc } from "@/lib/api";
@@ -40,7 +40,20 @@ function Editor({ d, reload }: { d: Data; reload: () => void }) {
       <div className="mt-4 flex flex-wrap gap-2">{(["interactive", "practice", "recap"] as TaskKind[]).map((k) => <Button key={k} size="sm" variant="secondary" onClick={() => void add(k)}><Plus className="size-4" />{KINDS[k]}</Button>)}</div></Card>
     <Texts key={"t" + lang} tr={tr} onSave={async (p) => say((await db.from("lesson_version_translations").upsert({ lesson_version_id: v.id, lang, ...p })).error, "Текст сохранён")} />
     <Script key={"s" + lang + (d.scripts[lang]?.length ?? 0)} scenes={d.scripts[lang] ?? []} onSave={async (scenes) => say((await db.from("lesson_scripts").upsert({ lesson_version_id: v.id, lang, scenes, updated_at: new Date().toISOString() })).error, "Сценарий сохранён")} />
+    <Faq key={"f" + lang} lesson={d.id} lang={lang} />
   </div>;
+}
+/** Вопросы и ответы наставника по этому уроку. */
+function Faq({ lesson, lang }: { lesson: string; lang: Lang }) {
+  type Q = { id?: string; question: string; answer: string; keywords: string };
+  const db = supabase!, toast = useToast(), [l, setL] = useState<Q[]>([]), box = useRef<HTMLDivElement>(null);
+  const load = useCallback(async () => { const { data } = await db.from("lesson_faq").select("id,question,answer,keywords").eq("lesson_id", lesson).eq("lang", lang).order("position"); setL((data as Q[]) ?? []); }, [db, lesson, lang]);
+  useEffect(() => { void load(); if (location.hash === "#faq") box.current?.scrollIntoView(); }, [load]);
+  const upd = (i: number, p: Partial<Q>) => setL(l.map((x, j) => (j === i ? { ...x, ...p } : x)));
+  const save = async () => { if (l.some((x) => x.question.trim().length < 3 || x.answer.trim().length < 3)) return toast("Заполните вопрос и ответ.", true); const old = l.filter((x) => x.id), fresh = l.filter((x) => !x.id), row = (x: Q) => ({ lesson_id: lesson, lang, position: l.indexOf(x) + 1, question: x.question.trim(), answer: x.answer.trim(), keywords: x.keywords.trim() });
+    const r = old.length ? await db.from("lesson_faq").upsert(old.map((x) => ({ id: x.id, ...row(x) }))) : { error: null }, n = r.error || !fresh.length ? r : await db.from("lesson_faq").insert(fresh.map(row)); toast(n.error ? "Не сохранилось." : "Ответы наставника сохранены", !!n.error); if (!n.error) void load(); };
+  const del = async (i: number) => { if (l[i]!.id) { const { error } = await db.from("lesson_faq").delete().eq("id", l[i]!.id!); if (error) return toast("Не удалилось.", true); } setL(l.filter((_, j) => j !== i)); };
+  return <div ref={box} id="faq" className="scroll-mt-6"><Card><h2 className="font-semibold text-ink">Наставник: вопросы и ответы</h2><p className="mt-1 text-sm text-ink-muted">Наставник отвечает ученикам только этим и конспектом. В «словах для поиска» перечислите, как ещё спрашивают.</p><ul className="mt-4 space-y-4">{l.map((x, i) => <li key={x.id ?? "n" + i} className="space-y-3 rounded-control border border-line p-4"><div className="flex gap-2"><input value={x.question} onChange={(e) => upd(i, { question: e.target.value })} maxLength={300} placeholder="Вопрос" aria-label="Вопрос" className={cn(field, "h-10")} /><button type="button" onClick={() => void del(i)} aria-label="Убрать вопрос" className="rounded-control p-2 text-ink-muted hover:text-error-700"><Trash2 className="size-4" /></button></div><textarea value={x.answer} onChange={(e) => upd(i, { answer: e.target.value })} rows={3} maxLength={4000} placeholder="Ответ" aria-label="Ответ" className={area} /><input value={x.keywords} onChange={(e) => upd(i, { keywords: e.target.value })} maxLength={500} placeholder="Слова для поиска" aria-label="Слова для поиска" className={cn(field, "h-10 text-sm")} /></li>)}</ul><div className="mt-4 flex gap-2.5"><Button size="sm" variant="secondary" onClick={() => setL([...l, { question: "", answer: "", keywords: "" }])}><Plus className="size-4" />Вопрос</Button>{l.length > 0 && <Button size="sm" onClick={() => void save()}>Сохранить ответы</Button>}</div></Card></div>;
 }
 function Video({ d, lang, say }: { d: Data; lang: Lang; say: (e: { message: string } | null, ok: string) => void }) {
   const tr = d.translations[lang], v = d.version, ref = useRef<HTMLVideoElement>(null), toast = useToast(), [url, setUrl] = useState(""), [pct, setPct] = useState<number | null>(null), ints = d.tasks.filter((t) => t.kind === "interactive"), [at, setAt] = useState<Record<string, string>>(() => Object.fromEntries(ints.map((t) => [t.id, d.cues[lang]?.[t.id] != null ? clock(d.cues[lang]![t.id]!) : ""])));

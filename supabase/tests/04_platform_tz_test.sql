@@ -214,6 +214,27 @@ reset role; select tst.as_user(:'s3'); set role authenticated;
 select tst.ok('После отзыва доступа видео не отдаётся', (select count(*) from storage.objects) = 0);
 select tst.err('После отзыва доступа ответы не принимаются', format('select public.submit_task(%L, %L, %L)', '60000000-0000-0000-0000-000000000002', :'ver', '[1]'), 'NO_ACCESS');
 reset role;
+-- ---------- Наставник: отвечает только по материалам ----------
+select tst.as_user(:'own'); set role authenticated;
+insert into public.lesson_faq(lesson_id, lang, position, question, answer, keywords) values
+  (:'les', 'ru', 1, 'Чем оперативная память отличается от накопителя?', 'Память держит нужное сейчас, накопитель хранит постоянно.', 'разница ram ssd диск'),
+  (:'les', 'ru', 2, 'Почему компьютер тормозит?', 'Закройте лишние программы и перезагрузите.', 'медленно зависает лагает вкладки'),
+  (:'les', 'kk', 1, 'Компьютер неге баяу жұмыс істейді?', 'Артық бағдарламаларды жабыңыз.', 'баяу тежеледі');
+update public.lesson_version_translations set body = E'## Ввод и вывод\nКлавиатура и микрофон передают сигналы внутрь.\n## Процессор\nПроцессор выполняет вычисления и команды.' where lesson_version_id = :'ver' and lang = 'ru';
+reset role; select tst.as_user(:'s1'); set role authenticated;
+select tst.ok('Наставник понимает другую формулировку: «комп лагает и медленно работает»', public.ask_mentor(:'les', 'комп лагает и медленно работает') ->> 'answer' like 'Закройте лишние%');
+select tst.ok('Словоформы: «чем отличаются накопители и оперативная память»', public.ask_mentor(:'les', 'чем отличаются накопители и оперативная память') ->> 'answer' like 'Память держит%');
+select tst.ok('Нет готового вопроса — ответ из конспекта', (select r ->> 'source' = 'notes' and r ->> 'answer' like '## Ввод%' from (select public.ask_mentor(:'les', 'что передаёт микрофон?') r) q));
+select tst.ok('Вопрос не по теме: честное «не нашёл» и подсказки', (select not (r ->> 'found')::boolean and jsonb_array_length(r -> 'more') > 0 from (select public.ask_mentor(:'les', 'какой курс биткоина завтра') r) q));
+select tst.err('Пустой вопрос не принимается', format('select public.ask_mentor(%L, %L)', :'les', '  '), 'EMPTY_QUESTION');
+update public.profiles set learning_lang = 'kk' where id = auth.uid();
+select tst.ok('На казахском ответ на казахском', public.ask_mentor(:'les', 'компьютерім баяу істейді') ->> 'answer' like 'Артық%');
+update public.profiles set learning_lang = 'ru' where id = auth.uid();
+select tst.ok('Чужие вопросы и таблица ответов ученику не видны', (select count(*) from public.mentor_questions) = 0 and (select count(*) from public.lesson_faq) = 0);
+reset role; select tst.as_user(:'s3'); set role authenticated;
+select tst.err('Без доступа к курсу наставник не отвечает', format('select public.ask_mentor(%L, %L)', :'les', 'почему тормозит'), 'NO_ACCESS');
+reset role; select tst.ok('Владелец видит вопрос без ответа', (select count(*) from public.mentor_questions where not found) = 1);
+
 select set_config('request.jwt.claim.aal', 'aal1', false); select tst.as_user(:'own'); set role authenticated;
 select tst.err('Владелец без второго фактора админку не открывает', 'select public.owner_dashboard()', 'FORBIDDEN');
 reset role;

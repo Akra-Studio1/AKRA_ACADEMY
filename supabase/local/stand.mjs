@@ -20,6 +20,7 @@ if (process.argv.includes("--reset")) {
   // Как в Supabase: миграции выполняет не суперпользователь, а новые объекты public по умолчанию открыты ролям API
   psql(DB, "postgres", "-c", `create schema auth authorization supabase_auth_admin; alter schema public owner to sb_owner; grant usage on schema public, auth to anon, authenticated, service_role;
     alter default privileges for role sb_owner in schema public grant all on tables to anon, authenticated, service_role; alter default privileges for role sb_owner in schema public grant all on functions to anon, authenticated, service_role; alter default privileges for role sb_owner in schema public grant all on sequences to anon, authenticated, service_role;
+    create schema extensions authorization sb_owner; grant usage on schema extensions to anon, authenticated, service_role; create extension if not exists pg_trgm with schema extensions;
     create schema storage authorization sb_owner; grant usage on schema storage to anon, authenticated, service_role;`);
   execFileSync(path.join(BIN, "auth/auth"), ["migrate"], { env: { ...process.env, ...authEnv() }, cwd: path.join(BIN, "auth"), stdio: "ignore" });
   psql(DB, "postgres", "-c", "grant all on all tables in schema auth to sb_owner; grant usage on schema auth to sb_owner");

@@ -2,7 +2,7 @@
 import { Suspense, useState, type ReactNode } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
-import { BookOpen, CreditCard, Ellipsis, Globe, GraduationCap, History, House, LogOut, Settings, ShieldCheck, type LucideIcon } from "lucide-react";
+import { BookMarked, BookOpen, CreditCard, Ellipsis, Gift, Globe, GraduationCap, History, House, LogOut, MessageCircleQuestion, Settings, ShieldCheck, Trophy, type LucideIcon } from "lucide-react";
 import { useAuth } from "@/auth/Auth";
 import { useApp } from "@/i18n/app";
 import { useI18n } from "@/i18n/I18n";
@@ -50,7 +50,7 @@ export const FootBtn = ({ icon: I, children, ...p }: { icon: LucideIcon; childre
 
 export default function AppShell() {
   const { a } = useApp(), { ui, setUi, learn, setLearn, t } = useI18n(), { owner, signOut } = useAuth();
-  const items: NavItem[] = [{ to: "/app", label: a.home, icon: House, end: true }, { to: "/app/courses", label: a.courses, icon: BookOpen }, { to: "/app/history", label: a.history, icon: History }, { to: "/app/payments", label: a.payments, icon: CreditCard }, { to: "/app/settings", label: a.settings, icon: Settings }];
-  return <Shell id="app-nav" items={owner ? [...items, { to: "/admin", label: a.admin, icon: ShieldCheck }] : items} tabs={items.filter((_, i) => i < 4)}
+  const items: NavItem[] = [{ to: "/app", label: a.home, icon: House, end: true }, { to: "/app/courses", label: a.courses, icon: BookOpen }, { to: "/app/achievements", label: a.achievements, icon: Trophy }, { to: "/app/rewards", label: a.rewards, icon: Gift }, { to: "/app/library", label: a.library, icon: BookMarked }, { to: "/app/mentor", label: a.mentor, icon: MessageCircleQuestion }, { to: "/app/history", label: a.history, icon: History }, { to: "/app/payments", label: a.payments, icon: CreditCard }, { to: "/app/settings", label: a.settings, icon: Settings }];
+  return <Shell id="app-nav" items={owner ? [...items, { to: "/admin", label: a.admin, icon: ShieldCheck }] : items} tabs={items.filter((x) => ["/app", "/app/courses", "/app/achievements", "/app/mentor"].includes(x.to))}
     foot={<><div className="flex flex-wrap items-center gap-3 px-2"><LangSwitch label={t.lang_ui} value={ui} onChange={setUi} icon={Globe} /><LangSwitch label={t.lang_learn} value={learn} onChange={setLearn} icon={GraduationCap} /></div><FootBtn icon={LogOut} onClick={() => void signOut()}>{a.logout}</FootBtn></>}><RewardsProvider><Outlet /></RewardsProvider></Shell>;
 }

@@ -14,6 +14,7 @@ import { t as tr } from "@/shared/motion/presets";
 import { cn } from "@/lib/cn";
 import type { Beat, LessonData, LessonTask, TaskKind, Verdict } from "../types";
 import { Player } from "./Player";
+import { MentorPanel } from "../Mentor";
 import { useRewards } from "./Rewards";
 import { TaskForm } from "./TaskForm";
 
@@ -32,7 +33,7 @@ function View({ d }: { d: LessonData }) {
   return <>{head}<Empty icon={Clock3} title={a.l_not_ready} text={a.l_not_ready_t}>{back}</Empty></>;
 }
 function Ready({ d }: { d: LessonData }) {
-  const { a } = useApp(), reward = useRewards(), [tasks, setTasks] = useState(d.tasks), [watched, setWatched] = useState(d.watched), [half, setHalf] = useState(d.video_done), [done, setDone] = useState(d.done), [open, setOpen] = useState<string | null>(null), [tab, setTab] = useState<"tasks" | "text">("tasks"), panel = useRef<HTMLDivElement>(null);
+  const { a } = useApp(), reward = useRewards(), [tasks, setTasks] = useState(d.tasks), [watched, setWatched] = useState(d.watched), [half, setHalf] = useState(d.video_done), [done, setDone] = useState(d.done), [open, setOpen] = useState<string | null>(null), [tab, setTab] = useState<"tasks" | "text" | "mentor">("tasks"), panel = useRef<HTMLDivElement>(null);
   const finish = (x: { lesson_completed: boolean; achievements: Verdict["achievements"] }) => { if (x.lesson_completed) setDone(true); reward(x.achievements); };
   const beat = (b: Beat) => { setWatched(b.watched_seconds); if (b.confirmed_50) setHalf(true); finish(b); };
   const verdict = (t: LessonTask) => (v: Verdict) => { setTasks((l) => l.map((x) => (x.id === t.id ? { ...x, got: x.got || v.passed, attempts: v.attempt, best: Math.max(x.best ?? 0, v.score) } : x))); finish(v); };
@@ -44,8 +45,8 @@ function Ready({ d }: { d: LessonData }) {
       <Player lesson={d} tasks={tasks} onBeat={beat} onSkip={skip} renderTask={(t, resume, sk) => <><p className="mb-1 flex items-center gap-2 text-sm font-medium text-lavender-700"><MousePointerClick className="size-4" />{t.title}<span className="ml-auto font-semibold text-sage-800">{!t.got && `+${t.ap} AP`}</span></p><div className="mt-3"><TaskForm key={t.id} compact task={t} version={d.version} onResult={verdict(t)} onSkip={sk} onClose={resume} closeLabel={a.l_continue} /></div></>} />
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_300px] lg:items-start">
         <div className="min-w-0">
-          <div role="tablist" className="mb-4 flex gap-6 border-b border-line">{([["tasks", a.l_tasks], ["text", a.l_text]] as const).filter(([k]) => k === "tasks" || d.body).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("relative -mb-px pb-3 text-[15px] font-medium transition-colors", tab === k ? "text-ink" : "text-ink-muted hover:text-ink")}>{l}{tab === k && <motion.span layoutId="lesson-tab" transition={tr.slow} className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-sage-700" />}</button>)}</div>
-          {tab === "text" ? <Card className="sm:p-8"><Prose text={d.body!} /></Card> : <ul className="space-y-3">
+          <div role="tablist" className="mb-4 flex gap-6 border-b border-line">{([["tasks", a.l_tasks], ["text", a.l_text], ["mentor", a.mentor]] as const).filter(([k]) => k !== "text" || d.body).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("relative -mb-px pb-3 text-[15px] font-medium transition-colors", tab === k ? "text-ink" : "text-ink-muted hover:text-ink")}>{l}{tab === k && <motion.span layoutId="lesson-tab" transition={tr.slow} className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-sage-700" />}</button>)}</div>
+          {tab === "mentor" ? <MentorPanel lesson={d.id} /> : tab === "text" ? <Card className="sm:p-8"><Prose text={d.body!} /></Card> : <ul className="space-y-3">
             <Row icon={Play} title={a.l_video} hint={half ? undefined : a.l_video_hint} ap={video?.ap ?? 0} got={half} />
             {rest.map((t) => <Row key={t.id} icon={ICON[t.kind]} title={t.title ?? name[t.kind]} hint={t.required && !t.got ? a.l_required : undefined} ap={t.ap} got={t.got} skipped={t.skipped} open={open === t.id} onOpen={() => setOpen(open === t.id ? null : t.id)}><TaskForm task={t} version={d.version} onResult={verdict(t)} onClose={() => setOpen(null)} closeLabel={a.close} /></Row>)}</ul>}
         </div>

@@ -1,7 +1,7 @@
 // Админка владельца: только роль owner и только после второго фактора (код из приложения). Интерфейс — на русском.
 import { lazy, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Navigate, Route, Routes } from "react-router";
-import { BookOpen, ChartNoAxesColumn, CreditCard, House, Settings, ShieldCheck, TicketPercent, Users } from "lucide-react";
+import { BookOpen, ChartNoAxesColumn, CreditCard, House, Settings, ShieldCheck, TicketPercent, Trophy, Users } from "lucide-react";
 import { useAuth } from "@/auth/Auth";
 import { useRpc } from "@/lib/api";
 import { supabase } from "@/lib/supabase";
@@ -12,7 +12,7 @@ import { Card, Field, field, Note, Skeleton } from "@/shared/ui/kit";
 import { Logo } from "@/layout/Layout";
 import type { OwnerDash } from "./types";
 
-const Overview = lazy(() => import("./Overview")), Orders = lazy(() => import("./Orders")), Students = lazy(() => import("./Students")), Student = lazy(() => import("./Students").then((m) => ({ default: m.Student }))), Courses = lazy(() => import("./Courses")), Promo = lazy(() => import("./Promo")), AdminSettings = lazy(() => import("./Settings")), LessonEditor = lazy(() => import("./Lesson"));
+const Overview = lazy(() => import("./Overview")), Orders = lazy(() => import("./Orders")), Students = lazy(() => import("./Students")), Student = lazy(() => import("./Students").then((m) => ({ default: m.Student }))), Courses = lazy(() => import("./Courses")), Promo = lazy(() => import("./Promo")), AdminSettings = lazy(() => import("./Settings")), LessonEditor = lazy(() => import("./Lesson")), Game = lazy(() => import("./Game"));
 
 export default function Admin() {
   const { ready, owner, mfa } = useAuth();
@@ -22,11 +22,11 @@ export default function Admin() {
 }
 function Panel() {
   const d = useRpc<OwnerDash>("owner_dashboard", {}, 20000), { signOut } = useAuth();   // заявки и показатели обновляются сами
-  const items: NavItem[] = [{ to: "/admin", label: "Сводка", icon: ChartNoAxesColumn, end: true }, { to: "/admin/orders", label: "Оплаты", icon: CreditCard, badge: d.data?.orders_waiting }, { to: "/admin/students", label: "Ученики", icon: Users, badge: d.data?.projects_waiting }, { to: "/admin/courses", label: "Курсы", icon: BookOpen }, { to: "/admin/promo", label: "Промокоды", icon: TicketPercent }, { to: "/admin/settings", label: "Настройки", icon: Settings }];
+  const items: NavItem[] = [{ to: "/admin", label: "Сводка", icon: ChartNoAxesColumn, end: true }, { to: "/admin/orders", label: "Оплаты", icon: CreditCard, badge: d.data?.orders_waiting }, { to: "/admin/students", label: "Ученики", icon: Users, badge: d.data?.projects_waiting }, { to: "/admin/courses", label: "Курсы", icon: BookOpen }, { to: "/admin/game", label: "Награды и материалы", icon: Trophy }, { to: "/admin/promo", label: "Промокоды", icon: TicketPercent }, { to: "/admin/settings", label: "Настройки", icon: Settings }];
   return <Shell id="admin-nav" items={[...items, { to: "/app", label: "Кабинет ученика", icon: House, end: true }]} tabs={items.slice(0, 4)} foot={<FootBtn icon={ShieldCheck} onClick={() => void signOut()}>Выйти</FootBtn>}>
     <Routes>
       <Route index element={<Overview d={d} />} /><Route path="orders" element={<Orders onChange={d.reload} />} /><Route path="students" element={<Students />} /><Route path="students/:id" element={<Student />} />
-      <Route path="courses" element={<Courses d={d} />} /><Route path="lessons/:id" element={<LessonEditor />} /><Route path="promo" element={<Promo />} /><Route path="settings" element={<AdminSettings />} /><Route path="*" element={<Navigate to="/admin" replace />} />
+      <Route path="courses" element={<Courses d={d} />} /><Route path="lessons/:id" element={<LessonEditor />} /><Route path="game" element={<Game />} /><Route path="promo" element={<Promo />} /><Route path="settings" element={<AdminSettings />} /><Route path="*" element={<Navigate to="/admin" replace />} />
     </Routes></Shell>;
 }
 
