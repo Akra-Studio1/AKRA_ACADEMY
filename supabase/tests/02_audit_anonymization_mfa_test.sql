@@ -95,8 +95,8 @@ select tst.ok('Ученик видит свои попытки', (select count(*
 reset role;
 
 -- ---------- «За все остальные» и скидка за 50 ----------
-insert into public.achievement_definitions(code, catalog_no, rarity, is_active, awarded_for_all_others)
-  select 'ach_' || g, g, (case when g <= 10 then 'spawn' when g <= 25 then 'uncommon' when g <= 40 then 'epic' when g <= 45 then 'ascended' else 'mythic' end)::public.rarity,
+insert into public.achievement_definitions(counts_for_discount, code, catalog_no, rarity, is_active, awarded_for_all_others)
+  select true, 'ach_' || g, g, (case when g <= 10 then 'spawn' when g <= 25 then 'uncommon' when g <= 40 then 'epic' when g <= 45 then 'ascended' else 'mythic' end)::public.rarity,
          true, g = 50 from generate_series(1, 50) g;
 select tst.err('Второе достижение «за все остальные» создать нельзя', $$update public.achievement_definitions set awarded_for_all_others = true where code = 'ach_49'$$, 'achievement_one_for_all_others');
 set role service_role;

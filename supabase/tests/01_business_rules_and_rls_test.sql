@@ -34,7 +34,7 @@ select tst.ok('Регистрация создаёт профиль и роль 
 
 -- ---------- Владелец собирает курс через CMS ----------
 select set_config('request.jwt.claim.sub', :'own', false); set role authenticated;
-insert into public.courses(id, slug, price_kzt) values ('10000000-0000-0000-0000-000000000001', 'techlab', 19990);
+insert into public.courses(id, slug, price_kzt) values ('10000000-0000-0000-0000-000000000001', 'techlab', 19990); update public.courses set sales_open = true;
 insert into public.course_translations values ('10000000-0000-0000-0000-000000000001','ru','TechLab',null),('10000000-0000-0000-0000-000000000001','kk','TechLab',null);
 select tst.err('Курс без всех 3 языков не публикуется', $$update public.courses set publication='published' where slug='techlab'$$, 'PUBLISH_BLOCKED');
 insert into public.course_translations values ('10000000-0000-0000-0000-000000000001','en','TechLab',null);
@@ -153,8 +153,8 @@ select tst.ok('День считается по Asia/Almaty: 23:30 и 00:30 — 
   (select (timestamptz '2026-12-20 23:30+05' at time zone 'Asia/Almaty')::date <> (timestamptz '2026-12-21 00:30+05' at time zone 'Asia/Almaty')::date));
 
 -- ---------- Достижения, все 50, сложение скидок (ACH-A1, DISC-A1, DISC-A4) ----------
-insert into public.achievement_definitions(code, catalog_no, rarity, is_active)
-  select 'ach_' || g, g, (case when g <= 10 then 'spawn' when g <= 25 then 'uncommon' when g <= 40 then 'epic' when g <= 45 then 'ascended' else 'mythic' end)::public.rarity, true
+insert into public.achievement_definitions(counts_for_discount, code, catalog_no, rarity, is_active)
+  select true, 'ach_' || g, g, (case when g <= 10 then 'spawn' when g <= 25 then 'uncommon' when g <= 40 then 'epic' when g <= 45 then 'ascended' else 'mythic' end)::public.rarity, true
     from generate_series(1, 50) g;
 insert into public.mythic_rewards values ((select id from public.achievement_definitions where code = 'ach_46'), 'ru', 'cheatsheet', 'Шпаргалка', 'storage://bonus/cheat-1.pdf');
 set role service_role;

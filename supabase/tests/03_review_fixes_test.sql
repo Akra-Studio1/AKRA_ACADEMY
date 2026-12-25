@@ -28,7 +28,7 @@ select tst.err('SA-15: второго владельца назначить не
 select set_config('request.jwt.claim.sub', :'own', false); set role authenticated;
 insert into public.courses(id, slug, price_kzt) values ('10000000-0000-0000-0000-000000000001', 'bizcore', 10000);
 insert into public.course_translations select '10000000-0000-0000-0000-000000000001', l, 'BizCore', null from unnest(enum_range(null::public.lang_code)) l;
-update public.courses set publication = 'published';
+update public.courses set publication = 'published', sales_open = true;
 insert into public.sections values ('20000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001',1);
 insert into public.modules values ('30000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000001',1);
 insert into public.lessons values ('40000000-0000-0000-0000-000000000001','30000000-0000-0000-0000-000000000001',1);
