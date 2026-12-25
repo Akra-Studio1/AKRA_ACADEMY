@@ -6,7 +6,11 @@ import { useI18n } from "@/i18n/I18n";
 import { button } from "@/shared/ui/Button";
 import { cn } from "@/lib/cn";
 import { fadeUp, stagger, t as tr } from "@/shared/motion/presets";
-import { COURSES, COURSE_LOOK, lessonCount, type Course } from "@/content/catalog";
+import { COURSE_LOOK, lessonCount, useCatalog, type Course } from "@/content/catalog";
+import { useAuth } from "@/auth/Auth";
+import { isSupabaseConfigured } from "@/lib/supabase";
+import { Skeleton } from "@/shared/ui/kit";
+import { money } from "@/lib/format";
 import { NotFound } from "./NotFound";
 import { plural } from "@/i18n/plural";
 
@@ -21,14 +25,15 @@ export function CourseCard({ c }: { c: Course }) {
         <div className="mt-6 flex items-center gap-4 text-sm text-ink-muted">
           <span>{lessonCount(c)} {plural(ui, lessonCount(c), "lesson")}</span><span className="size-1 rounded-full bg-border-input" /><span>{c.modules.length} {plural(ui, c.modules.length, "module")}</span>
         </div>
-        <span className="mt-5 inline-flex items-center gap-1.5 text-[15px] font-medium text-sage-800">{t.open_course}<ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" /></span>
+        {c.price != null && <p className="mt-4 text-xl font-semibold tabular-nums text-ink">{money(c.price)}</p>}
+        <span className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium text-sage-800">{t.open_course}<ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" /></span>
       </Link>
     </motion.div>
   );
 }
 
 export function Courses() {
-  const { t } = useI18n();
+  const { t } = useI18n(), COURSES = useCatalog();
   return (
     <section className="mx-auto max-w-6xl px-5 py-16">
       <h1 className="text-4xl font-semibold text-ink">{t.courses_title}</h1>
@@ -41,7 +46,7 @@ export function Courses() {
 }
 
 export function CoursePage() {
-  const { id } = useParams(); const { t, ui, learn } = useI18n();
+  const { id } = useParams(), { t, ui, learn } = useI18n(), { session } = useAuth(), COURSES = useCatalog();
   const c = COURSES.find((x) => x.id === id);
   const [open, setOpen] = useState<number | null>(1);
   if (!c) return <NotFound />;
@@ -59,7 +64,10 @@ export function CoursePage() {
               <div className="mt-6 flex flex-wrap gap-2 text-sm">
                 {([[c.sections.length, "section"], [c.modules.length, "module"], [lessonCount(c), "lesson"]] as const).map(([n, w]) => [n, plural(ui, n, w)] as const).map(([n, l]) => <span key={l} className="rounded-full border border-line bg-white px-3 py-1 text-ink"><b className="font-semibold">{n}</b> <span className="text-ink-muted">{l}</span></span>)}
               </div>
-              <Link to="/register" className={button({ size: "lg", className: "mt-8" })}>{t.enroll}</Link>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                {isSupabaseConfigured && c.price == null && <Skeleton className="h-14 w-64" />}{c.price != null && <p><span className="block text-sm text-ink-muted">{t.price}</span><span className="text-3xl font-semibold tabular-nums text-ink">{money(c.price)}</span></p>}
+                {isSupabaseConfigured && c.price == null ? null : c.sales_open === false ? <p className="max-w-xs text-[15px] leading-snug text-ink-muted">{t.sales_soon}</p> : <Link to={session ? `/app/buy/${c.id}` : `/register?next=/app/buy/${c.id}`} className={button({ size: "lg" })}>{t.enroll}</Link>}
+              </div>
             </div>
           </div>
         </div>
@@ -83,7 +91,7 @@ export function CoursePage() {
                         </button>
                         <AnimatePresence initial={false}>{isOpen && (
                           <motion.ul initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1, transition: tr.slow }} exit={{ height: 0, opacity: 0, transition: tr.base }} className="overflow-hidden bg-ivory/40">
-                            {m.lessons.map((l) => <li key={l.n} className="flex items-center gap-3 px-5 py-2.5 pl-[4.25rem] text-[15px] text-ink"><PlayCircle className="size-4 shrink-0 text-sage-800" /><span className="w-10 shrink-0 text-ink-muted">{l.n}</span>{l.title[learn]}</li>)}
+                            {m.lessons.map((l) => <li key={l.n} className="flex items-center gap-3 px-5 py-2.5 pl-[4.25rem] text-[15px] text-ink"><PlayCircle className="size-4 shrink-0 text-sage-800" /><span className="w-10 shrink-0 text-ink-muted">{l.n}</span><span className="flex-1">{l.title[learn]}</span>{l.ready && <span className="text-xs font-semibold text-sage-800">{t.lesson_ready}</span>}</li>)}
                           </motion.ul>)}</AnimatePresence>
                       </div>
                     ); })}

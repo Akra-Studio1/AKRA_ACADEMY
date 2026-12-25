@@ -51,6 +51,7 @@ $$;
 
 -- ---------- 4. Единый расчёт цены: его видит ученик и по нему же создаётся заказ ----------
 -- Промокод и заработанная скидка: применяется большая, заработанная при этом не тратится (DISC-O2, вариант Б).
+-- Итог округляется вниз до целого тенге: такую сумму ученик и переводит в Kaspi.
 -- Владелец может разрешить сложение настройкой discounts.promo_stacks = true. Общий максимум — discounts.max_total_percent.
 create or replace function public.quote_order(p_course uuid, p_promo text default null)
 returns jsonb language plpgsql stable security definer set search_path = public as $$
@@ -77,7 +78,7 @@ begin
   use_p := pr > 0 and (coalesce(stack, false) or pr > e);
   use_e := e > 0 and (coalesce(stack, false) or not use_p);
   pct := least((case when use_e then e else 0 end) + (case when use_p then pr else 0 end), cap, 100);
-  return jsonb_build_object('course_id', c.id, 'base', c.price_kzt, 'percent', pct, 'final', round(c.price_kzt * (100 - pct) / 100.0, 2), 'cap', cap,
+  return jsonb_build_object('course_id', c.id, 'base', c.price_kzt, 'percent', pct, 'final', floor(c.price_kzt * (100 - pct) / 100.0), 'cap', cap,
     'earned', e, 'earned_used', use_e, 'earned_ids', case when use_e then to_jsonb(ids) else '[]'::jsonb end,
     'promo', pr, 'promo_used', use_p, 'promo_id', case when use_p then pid end, 'promo_error', perr,
     'months', c.access_duration_months, 'sales_open', c.sales_open);

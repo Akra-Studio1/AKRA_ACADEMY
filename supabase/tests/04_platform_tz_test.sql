@@ -104,7 +104,7 @@ select tst.ok('Код 25% больше 10%: берётся код, зарабо�
 select tst.ok('Код 90% ограничен максимумом владельца (40%)', (select (q ->> 'percent')::int = 40 from (select public.quote_order(:'crs', 'BIG90') q) x));
 select tst.ok('Просроченный, выключенный и чужой коды отклоняются', public.quote_order(:'crs', 'OLD') ->> 'promo_error' = 'PROMO_EXPIRED' and public.quote_order(:'crs', 'OFFED') ->> 'promo_error' = 'PROMO_NOT_FOUND' and public.quote_order(:'crs', 'FINONLY') ->> 'promo_error' = 'PROMO_OTHER_COURSE');
 select public.create_order(:'crs', 'NEW25') as o1 \gset
-select tst.ok('Заказ по коду: 12 742,50 ₸', (select final_price_kzt = 12742.5 and discount_percent = 25 and promo_percent = 25 from public.orders where id = :'o1'));
+select tst.ok('Заказ по коду: 12 742 ₸ (целые тенге, вниз)', (select final_price_kzt = 12742 and discount_percent = 25 and promo_percent = 25 from public.orders where id = :'o1'));
 reset role; select tst.as_user(:'s2'); set role authenticated;
 select tst.err('Лимит кода исчерпан', format('select public.create_order(%L, %L)', :'crs', 'NEW25'), 'PROMO_LIMIT');
 reset role; select tst.as_user(:'s1'); set role authenticated;

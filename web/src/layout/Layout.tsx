@@ -1,8 +1,9 @@
-import { useState, type ReactNode } from "react";
-import { Link, NavLink, useLocation } from "react-router";
+import { useState } from "react";
+import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { Globe, GraduationCap, Menu, X } from "lucide-react";
 import { useI18n } from "@/i18n/I18n";
+import { useAuth } from "@/auth/Auth";
 import { LANGS, type Lang } from "@/i18n/strings";
 import { HolidayBand, HolidayGreeting } from "@/holiday/Holiday";
 import { button } from "@/shared/ui/Button";
@@ -16,7 +17,7 @@ export const Logo = () => (
   </Link>
 );
 
-function LangSwitch({ label, value, onChange, icon: I }: { label: string; value: Lang; onChange: (l: Lang) => void; icon: typeof Globe }) {
+export function LangSwitch({ label, value, onChange, icon: I }: { label: string; value: Lang; onChange: (l: Lang) => void; icon: typeof Globe }) {
   return (
     <div className="flex items-center gap-1.5" role="group" aria-label={label} title={label}>
       <I className="size-4 text-ink-muted" aria-hidden />
@@ -30,8 +31,8 @@ function LangSwitch({ label, value, onChange, icon: I }: { label: string; value:
   );
 }
 
-export function Layout({ children }: { children: ReactNode }) {
-  const { t, ui, setUi, learn, setLearn } = useI18n();
+export function Layout() {
+  const { t, ui, setUi, learn, setLearn } = useI18n(), { session } = useAuth();
   const [open, setOpen] = useState(false);
   const loc = useLocation();
   const nav = [{ to: "/courses", label: t.nav_courses }, { to: "/?s=how", label: t.nav_how }];
@@ -45,8 +46,8 @@ export function Layout({ children }: { children: ReactNode }) {
           <nav className="hidden gap-1 md:flex">{nav.map((n) => <NavLink key={n.to} to={n.to} className={({ isActive }) => cn("rounded-control px-3 py-2 text-[15px] text-ink-muted transition-colors hover:text-ink", isActive && n.to === loc.pathname && "text-ink")}>{n.label}</NavLink>)}</nav>
           <div className="ml-auto hidden items-center gap-4 lg:flex">{langs}</div>
           <div className="ml-auto hidden items-center gap-2 md:flex lg:ml-0">
-            <Link to="/login" className={button({ variant: "ghost", size: "sm" })}>{t.nav_login}</Link>
-            <Link to="/register" className={button({ variant: "primary", size: "sm" })}>{t.nav_register}</Link>
+            {session ? <Link to="/app" className={button({ variant: "primary", size: "sm" })}>{t.nav_cabinet}</Link> : <><Link to="/login" className={button({ variant: "ghost", size: "sm" })}>{t.nav_login}</Link>
+            <Link to="/register" className={button({ variant: "primary", size: "sm" })}>{t.nav_register}</Link></>}
           </div>
           <button className="ml-auto rounded-control p-2 md:hidden" onClick={() => setOpen(true)} aria-label={t.menu}><Menu className="size-5" /></button>
         </div>
@@ -59,11 +60,11 @@ export function Layout({ children }: { children: ReactNode }) {
           <nav className="flex flex-col gap-1">{nav.map((n) => <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="rounded-control px-3 py-3 text-lg hover:bg-charcoal/5">{n.label}</Link>)}</nav>
           <div className="flex flex-col gap-3">{langs}</div>
           <div className="mt-auto flex flex-col gap-2">
-            <Link to="/login" onClick={() => setOpen(false)} className={button({ variant: "secondary" })}>{t.nav_login}</Link>
-            <Link to="/register" onClick={() => setOpen(false)} className={button({ variant: "primary" })}>{t.nav_register}</Link>
+            {session ? <Link to="/app" onClick={() => setOpen(false)} className={button({ variant: "primary" })}>{t.nav_cabinet}</Link> : <><Link to="/login" onClick={() => setOpen(false)} className={button({ variant: "secondary" })}>{t.nav_login}</Link>
+            <Link to="/register" onClick={() => setOpen(false)} className={button({ variant: "primary" })}>{t.nav_register}</Link></>}
           </div>
         </motion.aside></>}</AnimatePresence>
-      <main id="main" className="flex-1">{children}</main>
+      <main id="main" className="flex-1"><Outlet /></main>
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-10 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} {t.footer_rights}</span><span>{t.footer_legal}</span>

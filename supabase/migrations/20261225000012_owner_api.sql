@@ -36,7 +36,7 @@ begin
         'ready', (select count(distinct v.lesson_id) from lesson_versions v join lesson_index i on i.lesson_id = v.lesson_id where i.course_id = c.id and v.publication = 'published'),
         'total', (select count(*) from lesson_index where course_id = c.id)) order by c.sort_order, c.slug), '[]'::jsonb) from courses c),
     'days', (select jsonb_agg(jsonb_build_object('d', d::date, 'users', (select count(distinct user_id) from learning_activity where local_day = d::date),
-        'events', (select count(*) from learning_activity where local_day = d::date), 'signups', (select count(*) from profiles where (created_at at time zone 'Asia/Almaty')::date = d::date),
+        'events', (select count(*) from learning_activity where local_day = d::date), 'signups', (select count(*) from profiles p where (p.created_at at time zone 'Asia/Almaty')::date = d::date and not public.is_owner(p.id)),
         'revenue', (select coalesce(sum(amount_kzt), 0) from payments where (confirmed_at at time zone 'Asia/Almaty')::date = d::date)) order by d) from generate_series(today - 29, today, interval '1 day') d));
 end $$;
 

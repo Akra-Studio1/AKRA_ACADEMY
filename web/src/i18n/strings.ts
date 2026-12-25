@@ -1,6 +1,6 @@
 // Строки интерфейса. Три языка обязательны: TypeScript не соберёт проект, если в KK или EN не хватает ключа (без fallback, LANG-A1).
 const ru = {
-  nav_courses: "Курсы", nav_how: "Как проходит обучение", nav_login: "Войти", nav_register: "Начать обучение",
+  nav_courses: "Курсы", nav_how: "Как проходит обучение", nav_login: "Войти", nav_register: "Начать обучение", nav_cabinet: "Мой кабинет", sales_soon: "Продажи откроются, когда будут готовы уроки", price: "Стоимость", lesson_ready: "готов",
   lang_ui: "Язык интерфейса", lang_learn: "Язык обучения", menu: "Меню", close: "Закрыть",
   hero_kicker: "Онлайн-академия AKRA Studio",
   hero_title: "Профессия, финансы и своё дело — спокойно и по шагам",
@@ -40,7 +40,7 @@ const ru = {
 export type Strings = typeof ru;
 
 const kk: Strings = {
-  nav_courses: "Курстар", nav_how: "Оқу қалай өтеді", nav_login: "Кіру", nav_register: "Оқуды бастау",
+  nav_courses: "Курстар", nav_how: "Оқу қалай өтеді", nav_login: "Кіру", nav_register: "Оқуды бастау", nav_cabinet: "Менің кабинетім", sales_soon: "Сабақтар дайын болғанда сату ашылады", price: "Құны", lesson_ready: "дайын",
   lang_ui: "Интерфейс тілі", lang_learn: "Оқу тілі", menu: "Мәзір", close: "Жабу",
   hero_kicker: "AKRA Studio онлайн-академиясы",
   hero_title: "Мамандық, қаржы және өз ісің — асықпай, қадам-қадаммен",
@@ -79,7 +79,7 @@ const kk: Strings = {
 };
 
 const en: Strings = {
-  nav_courses: "Courses", nav_how: "How learning works", nav_login: "Log in", nav_register: "Start learning",
+  nav_courses: "Courses", nav_how: "How learning works", nav_login: "Log in", nav_register: "Start learning", nav_cabinet: "My account", sales_soon: "Sales open once the lessons are ready", price: "Price", lesson_ready: "out now",
   lang_ui: "Interface language", lang_learn: "Learning language", menu: "Menu", close: "Close",
   hero_kicker: "The online academy by AKRA Studio",
   hero_title: "Tech skills, money and your own business — calmly, step by step",

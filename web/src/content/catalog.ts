@@ -1,13 +1,16 @@
-// Каталог курсов (CUR-A3, CUR-A4). Данные собираются скриптом scripts/build-catalog.py из утверждённой карты.
+// Каталог курсов (CUR-A3, CUR-A4). Главный источник — база (функция catalog): владелец меняет названия и цены в админке.
+// courses.json собирается скриптом scripts/build-catalog.py и показывается сразу, пока ответ базы в пути или она не подключена.
+import { useEffect, useState } from "react";
 import data from "./courses.json";
+import { supabase } from "@/lib/supabase";
 import { BriefcaseBusiness, Code2, Wallet } from "lucide-react";
 import type { Lang } from "@/i18n/strings";
 
 export type L10n = Record<Lang, string>;
-export type Lesson = { n: string; title: L10n };
+export type Lesson = { n: string; title: L10n; id?: string; ready?: boolean };
 export type Module = { n: number; title: L10n; goal: L10n; lessons: Lesson[] };
 export type Section = { id: string; title: L10n; modules: number[] };
-export type Course = { id: string; name: string; goal: L10n; sections: Section[]; modules: Module[] };
+export type Course = { id: string; name: string; goal: L10n; sections: Section[]; modules: Module[]; uid?: string; price?: number; sales_open?: boolean; months?: number };
 
 export const COURSES = data as Course[];
 export const COURSE_LOOK: Record<string, { icon: typeof Code2; tint: string; ink: string }> = {
@@ -17,3 +20,15 @@ export const COURSE_LOOK: Record<string, { icon: typeof Code2; tint: string; ink
 };
 export const lessonCount = (c: Course) => c.modules.reduce((n, m) => n + m.lessons.length, 0);
 export const TOTAL_LESSONS = COURSES.reduce((n, c) => n + lessonCount(c), 0);
+
+let cached: Course[] | null = null;
+export function useCatalog(): Course[] {
+  const [list, set] = useState<Course[]>(cached ?? COURSES);
+  useEffect(() => {
+    if (cached || !supabase) return;
+    let alive = true;
+    void supabase.rpc("catalog").then(({ data: d }) => { if (Array.isArray(d) && d.length) { cached = d as Course[]; if (alive) set(cached); } });
+    return () => { alive = false; };
+  }, []);
+  return list;
+}

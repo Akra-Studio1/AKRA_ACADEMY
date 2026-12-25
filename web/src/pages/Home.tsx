@@ -5,7 +5,7 @@ import { useI18n } from "@/i18n/I18n";
 import { button } from "@/shared/ui/Button";
 import { RarityBadge, type Rarity } from "@/shared/ui/Rarity";
 import { fadeUp, stagger } from "@/shared/motion/presets";
-import { COURSES, TOTAL_LESSONS } from "@/content/catalog";
+import { TOTAL_LESSONS, useCatalog } from "@/content/catalog";
 import { CourseCard } from "./Courses";
 import { plural } from "@/i18n/plural";
 
@@ -16,7 +16,7 @@ const STEPS = [
 const AP = [{ k: "ap_video", v: 20 }, { k: "step_inter", v: 30 }, { k: "step_practice", v: 30 }, { k: "step_recap", v: 20 }] as const;
 
 export function Home() {
-  const { t, ui, learn } = useI18n();
+  const { t, ui, learn } = useI18n(), COURSES = useCatalog();
   const facts = ([[COURSES.length, "course"], [TOTAL_LESSONS, "lesson"], [3, "language"], [3, "month"]] as const).map(([n, w]) => [n, plural(ui, n, w)] as const);
   return (
     <>
