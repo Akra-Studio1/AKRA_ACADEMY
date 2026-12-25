@@ -1,5 +1,6 @@
 // Общее для сквозных проверок: настоящий браузер, настоящие серверы авторизации и данных (supabase/local/stand.mjs).
 import { chromium } from "playwright-core";
+import { createClient } from "@supabase/supabase-js";
 import { createHmac } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync } from "node:fs";
@@ -26,3 +27,13 @@ export async function browser() {
   return { b, open, mobile: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } };
 }
 export async function login(p, email, password, to = "/app") { await p.goto(`${SITE}/login?next=${encodeURIComponent(to)}`); await p.fill("[name=email]", email); await p.fill("[name=password]", password); await p.click("button[type=submit]"); await p.waitForURL(`**${to}`); }
+/** Готовый аккаунт с подтверждённой почтой. */
+export async function account(email, password, name) {
+  const c = createClient(keys.url, keys.anon, { auth: { persistSession: false } }), { error } = await c.auth.signUp({ email, password, options: { data: { display_name: name, consent_version: "e2e" } } }); if (error) throw error;
+  await fetch((await mail(email)).link, { redirect: "manual" }); return sql(`select id from auth.users where email = '${email}'`);
+}
+/** Владелец: роль в базе, вход и подключение второго фактора через интерфейс. */
+export async function owner(p, email, password) {
+  await account(email, password, "Акрам"); sql("delete from public.user_roles where role = 'owner'"); sql(`insert into public.user_roles select id, 'owner' from auth.users where email = '${email}'`);
+  await login(p, email, password, "/admin"); const secret = await p.locator("span.font-mono.select-all").innerText(); await p.fill("[name=code]", totp(secret)); await p.click("button[type=submit]"); await p.waitForSelector("h1:has-text('Сводка')"); return secret;
+}
