@@ -143,7 +143,7 @@ begin
   if uid is null then raise exception 'UNAUTHENTICATED' using errcode = '28000'; end if;
   select learning_lang into lng from public.profiles where id = uid;
   m := public.achievement_metrics(uid) || jsonb_build_object('achievements', (select count(*) from user_achievements where user_id = uid));
-  return (select coalesce(jsonb_agg(case when a.is_secret and u.earned_at is null then jsonb_build_object('no', a.catalog_no, 'rarity', a.rarity, 'secret', true, 'ap', public.rarity_ap(a.rarity))
+  return (select coalesce(jsonb_agg(case when a.is_secret and u.earned_at is null then jsonb_build_object('no', a.catalog_no, 'rarity', a.rarity, 'secret', true, 'ap', public.rarity_ap(a.rarity), 'for_discount', a.counts_for_discount)
     else jsonb_build_object('id', a.id, 'no', a.catalog_no, 'rarity', a.rarity, 'icon', a.icon, 'ap', public.rarity_ap(a.rarity), 'name', t.name, 'text', t.description, 'at', u.earned_at,
       'three_courses', a.requires_all_courses, 'for_discount', a.counts_for_discount,
       'goal', case when a.awarded_for_all_others then (select count(*) - 1 from achievement_definitions where is_active) else (a.rule ->> 'gte')::numeric end,

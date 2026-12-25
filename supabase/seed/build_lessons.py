@@ -3,6 +3,7 @@
 Повторный запуск обновляет текст урока, но не трогает видео, попытки и прогресс учеников.
 Запуск: AKRA_CONTENT=/путь/к/материалам python3 supabase/seed/build_lessons.py → lessons.sql в той же папке."""
 import importlib.util, json, os, pathlib, uuid
+from lesson_format import load
 NS = uuid.UUID("6f0c1d2e-0000-4000-8000-00616b726121")
 uid = lambda *p: str(uuid.uuid5(NS, "/".join(map(str, p))))
 q = lambda v: "null" if v is None else "'" + str(v).replace("'", "''") + "'"
@@ -33,8 +34,11 @@ def lesson_sql(L):
     return "\n".join(out), sum(s["sec"] for s in scenes)
 
 sql, total = [], 0
-for f in sorted((ROOT / "lessons").glob("*.py")):
-    spec = importlib.util.spec_from_file_location(f.stem, f); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-    s, sec = lesson_sql(m.LESSON); sql.append(s); total += sec
-    print(f"{m.LESSON['course']} {m.LESSON['n']} {m.LESSON['lang']}: {sec // 60}:{sec % 60:02d}, сцен {len(m.LESSON['scenes'])}, заданий {len(m.LESSON['tasks'])}, ответов наставника {len(m.LESSON['faq'])}")
+def read(f):
+    if f.suffix == ".txt": return load(f)
+    spec = importlib.util.spec_from_file_location(f.stem, f); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m.LESSON
+files = sorted((ROOT / "lessons").rglob("*.py")) + sorted((ROOT / "lessons").rglob("*.txt"), key=lambda f: (f.parent.name, [int(x) for x in f.stem.split(".")[:2]]))
+for f in files:
+    L = read(f); s, sec = lesson_sql(L); sql.append(s); total += sec
+    print(f"{L['course']} {L['n']} {L['lang']}: {sec // 60}:{sec % 60:02d}, сцен {len(L['scenes'])}, заданий {len(L['tasks'])}, ответов наставника {len(L['faq'])}")
 (ROOT / "lessons.sql").write_text("begin;\n" + "\n\n".join(sql) + "\ncommit;\n")

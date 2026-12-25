@@ -12,7 +12,8 @@ supabase/functions/.env*
 !supabase/functions/.env.example
 
 # --- Зависимости и сборка ---
-node_modules/
+node_modules
+video/build/
 dist/
 build/
 coverage/
