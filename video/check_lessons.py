@@ -4,7 +4,7 @@ import ast, collections, contextlib, io, json, os, pathlib, re, sqlite3, sys
 HERE = pathlib.Path(__file__).resolve().parent; sys.path[:0] = [str(HERE), str(HERE.parent / "supabase/seed")]
 import timeline as T; from lesson_format import ICONS, label, load
 C = os.environ["AKRA_CONTENT"]
-LIM = {"tiles": (2, 8), "steps": (2, 6), "flow": (2, 5), "check": (2, 6), "bars": (2, 7), "split": (2, 6), "funnel": (2, 5), "chat": (1, 5), "timeline": (2, 6), "vs": (2, 2), "scale": (2, 3), "calc": (1, 5), "big": (1, 2), "quote": (1, 2), "icon": (1, 2), "grid": (1, 2), "sms": (1, 5), "doc": (2, 8), "map": (2, 7), "line": (2, 4), "page": (2, 7), "if": (3, 3), "loop": (3, 3)}
+LIM = {"tiles": (2, 8), "steps": (2, 6), "flow": (2, 5), "check": (2, 6), "bars": (2, 7), "split": (2, 6), "funnel": (2, 5), "chat": (1, 5), "timeline": (2, 6), "vs": (2, 2), "scale": (2, 3), "calc": (1, 5), "big": (1, 2), "quote": (1, 2), "icon": (1, 2), "grid": (1, 2), "sms": (1, 5), "doc": (2, 8), "map": (2, 7), "line": (2, 4), "page": (2, 7), "if": (3, 3), "loop": (3, 3), "photo": (1, 3)}
 num = lambda s: float(re.sub(r"[^\d.\-]", "", s.replace(",", ".").replace("−", "-")) or "nan")
 def calc(s):                                               # «40 000 × 12 = 480 000 ₸» — считаем сами
     e = re.split(r"\s[=≈]\s", s)
@@ -61,7 +61,7 @@ def check(f):
                 except Exception as x: print(f"{type(x).__name__}", file=o)
                 got = o.getvalue().rstrip().split("\n")
                 if [g.rstrip() for g in got] != want and not any("Error" in w for w in want): E.append(f"сц.{i} вывод кода: ждали {want}, вышло {got}")
-            more = [v["from"] + (v["to"] - v["from"]) * q for q in (0.3, 0.6)] if k == "code" else list(range(v["from"], v["to"], 150)) if k in ("loop", "flow", "icon", "art") else []   # здесь движение не прекращается
+            more = [v["from"] + (v["to"] - v["from"]) * q for q in (0.3, 0.6)] if k == "code" else list(range(v["from"], v["to"], 150)) if k in ("loop", "flow", "icon", "art", "photo") else []   # здесь движение не прекращается
             ev += [(tl["scenes"][i]["from"] + t) / 30 for t in v["t"] + more]
     ev = sorted(ev + [pos / 30]); gaps = [(b - a, a) for a, b in zip(ev, ev[1:]) if b - a > 13 and not tl["title"]["from"] / 30 - 11 < a < tl["title"]["from"] / 30]
     for g, a in gaps[:6]: W.append(f"{int(a // 60)}:{int(a % 60):02d} — {g:.0f} с без движения")

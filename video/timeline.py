@@ -19,7 +19,7 @@ def parts(v):                                              # элементы к
         for s in it[:2]:
             x = label(s); h, _, rest = x.partition(":"); out += [h] + [y.strip() for y in rest.split(";") if y.strip()]
         return out
-    if k == "art": return [""] + [x.rsplit(":", 1)[0] for x in it[1:]]
+    if k in ("art", "photo"): return [""] + [x.rsplit(":", 1)[0] for x in it[1:]]
     if k == "grid": return ["", (it + [""])[1]]
     if k == "scale": return [label(x) for x in it[:2]]
     if k in ("line", "map"): return [""] + [x.lstrip("!").split(":")[0] for x in it[1:]]
