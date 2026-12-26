@@ -29,7 +29,7 @@ export function CourseCard({ c }: { c: Course }) {
         <p className="flex-1 text-[15px] leading-relaxed text-ink-muted">{c.goal[learn]}</p>
         <div className="mt-5 flex items-end justify-between gap-4 border-t border-line pt-4">
           <div><p className="text-sm text-ink-muted">{lessonCount(c)} {plural(ui, lessonCount(c), "lesson")}, {c.modules.length} {plural(ui, c.modules.length, "module")}</p>{c.price != null && <p className="mt-0.5 font-display text-xl font-semibold tabular-nums text-ink">{money(c.price)}</p>}</div>
-          <span aria-label={t.open_course} className="grid size-11 shrink-0 place-items-center rounded-full bg-[var(--btn)] text-[var(--btn-ink)] transition-transform duration-300 group-hover:translate-x-1"><ArrowRight className="size-5" /></span></div>
+          <span aria-label={t.open_course} className="grid size-11 shrink-0 place-items-center rounded-full [background:var(--btn)] text-[var(--btn-ink)] transition-transform duration-300 group-hover:translate-x-1"><ArrowRight className="size-5" /></span></div>
       </div>
     </Link>
   );
@@ -88,7 +88,7 @@ export function CoursePage() {
                   {s.modules.map((n) => { const m = c.modules.find((x) => x.n === n)!, isOpen = open === n;
                     return (
                       <motion.li key={n} id={`m${n}`} initial={{ opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.4, ease: EASE }} className="relative pl-14 sm:pl-[72px]">
-                        <span className={cn("absolute left-0 top-3 z-10 grid size-11 place-items-center rounded-full border-2 font-display text-base font-semibold tabular-nums transition-all duration-300 sm:size-12", isOpen ? "border-[var(--btn)] bg-[var(--btn)] text-[var(--btn-ink)] shadow-[0_0_0_7px_rgb(var(--glow)/.18)]" : "border-border-input/70 bg-surface text-ink")}>{n}</span>
+                        <span className={cn("absolute left-0 top-3 z-10 grid size-11 place-items-center rounded-full border-2 font-display text-base font-semibold tabular-nums transition-all duration-300 sm:size-12", isOpen ? "border-[var(--btn)] [background:var(--btn)] text-[var(--btn-ink)] shadow-[0_0_0_7px_rgb(var(--glow)/.18)]" : "border-border-input/70 bg-surface text-ink")}>{n}</span>
                         <div className={cn("card-face overflow-hidden rounded-card border transition-colors duration-300", isOpen ? "border-[var(--btn)]/60" : "fx border-line")}>
                           <button onClick={() => setOpen(isOpen ? null : n)} aria-expanded={isOpen} className="flex w-full items-center gap-4 p-5 text-left">
                             <span className="flex-1"><span className="block font-display text-[17px] font-semibold leading-snug text-ink">{m.title[learn]}</span><span className="mt-1 block text-[15px] leading-snug text-ink-muted">{m.goal[learn]}</span></span>

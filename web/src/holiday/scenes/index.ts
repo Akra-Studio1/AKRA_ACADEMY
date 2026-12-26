@@ -3,7 +3,8 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from "react";
 import type { P } from "@/scene/terrain";
 import type { HolidayId } from "../themes";
-export type DecoProps = { w: number; h: number; peak: P };
+/** busy — главная страница: слева заголовок, справа карточка, снизу полоса чисел. Фигуры встают в свободные места. */
+export type DecoProps = { w: number; h: number; peak: P; busy?: boolean };
 export type BackProps = { calm: boolean };
 type Mod = { Back: ComponentType<BackProps>; Deco: ComponentType<DecoProps>; Toy?: ComponentType };
 type Scene = { Back: LazyExoticComponent<ComponentType<BackProps>>; Deco: LazyExoticComponent<ComponentType<DecoProps>>; Toy: LazyExoticComponent<ComponentType> };

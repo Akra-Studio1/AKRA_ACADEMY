@@ -13,13 +13,13 @@
 
 @layer components {
   /* Поверхность карточки: свет сверху, мягкая цветная тень, линия рельефа в углу */
-  .card-face { background: linear-gradient(180deg, color-mix(in oklab, var(--color-surface) 100%, #fff 0%), color-mix(in oklab, var(--color-surface) 93%, var(--color-ground))); box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), 0 1px 2px rgb(29 38 34 / .05), 0 18px 34px -26px rgb(var(--glow) / .75); }
+  .card-face { background: var(--deco, none) var(--deco-pos, right top) / var(--deco-size, 92px) var(--deco-rep, no-repeat), linear-gradient(180deg, var(--color-surface), color-mix(in oklab, var(--color-surface) 93%, var(--color-ground))); box-shadow: inset 0 1px 0 var(--edge), 0 1px 2px rgb(29 38 34 / .05), 0 18px 34px -26px rgb(var(--glow) / .75); }
 
   /* .fx — карточка отвечает на курсор: лёгкий наклон и пятно света. Координаты ставит scene/pointer.ts */
   .fx { --mx: 50%; --my: 50%; --rx: 0deg; --ry: 0deg; position: relative; transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .35s var(--ease-calm), box-shadow .35s var(--ease-calm); }
   .fx::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(300px circle at var(--mx) var(--my), rgb(var(--glow) / .20), transparent 70%); }
   .fx > * { position: relative; }
-  @media (hover: hover) { .fx:hover { transition-duration: .08s, .35s; box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), 0 30px 50px -30px rgb(var(--glow) / 1); } .fx:hover::before { opacity: 1; } }
+  @media (hover: hover) { .fx:hover { transition-duration: .08s, .35s; box-shadow: inset 0 1px 0 var(--edge), 0 30px 50px -30px rgb(var(--glow) / 1); } .fx:hover::before { opacity: 1; } }
   .fx:active { transform: scale(.985); }
 
   .rise { animation: rise .5s var(--ease-calm) both; }

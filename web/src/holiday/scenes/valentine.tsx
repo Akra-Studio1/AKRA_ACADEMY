@@ -1,1 +1,19 @@
-export const Back = () => null, Deco = () => null;
+// 14 февраля: сумерки, созвездие-сердце. Зажгите все звёзды по одной — сердце соберётся.
+import { useState } from "react";
+import { motion } from "motion/react";
+import { Particles, type Flow } from "@/scene/Particles";
+import { burst } from "@/scene/fx";
+import { useHol } from "@/i18n/holiday";
+import type { BackProps, DecoProps } from "./index";
+import { useBlankTap } from "./kit";
+const F: Flow = { n: 26, colors: ["#F08BA5", "#E4A3C6", "#C98BD6", "#F6B9B2"], kinds: ["heart", "petal"], size: [8, 20], vy: [-26, -9], sway: 16, spin: 0.15, alpha: [0.25, 0.6] }, C = ["#E9668A", "#F6A5B8", "#B57BD0", "#FFFFFF"];
+export const Back = ({ calm }: BackProps) => <><svg className="absolute inset-0 h-full w-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none"><g stroke="#E9668A" strokeOpacity=".22" strokeWidth="2">{Array.from({ length: 7 }, (_, i) => <path key={i} transform={`translate(1230 ${250 + i * 4}) scale(${1 + i * 0.75})`} d="M0 52C-104-18-52-92 0-34 52-92 104-18 0 52Z" vectorEffect="non-scaling-stroke" />)}</g><g stroke="#9B6BB5" strokeOpacity=".2" strokeWidth="2">{Array.from({ length: 5 }, (_, i) => <path key={i} transform={`translate(120 ${760 + i * 4}) rotate(-14) scale(${0.8 + i * 0.7})`} d="M0 52C-104-18-52-92 0-34 52-92 104-18 0 52Z" vectorEffect="non-scaling-stroke" />)}</g></svg>{!calm && <Particles f={F} />}</>;
+const H: [number, number][] = [[0, -26], [22, -48], [48, -40], [52, -12], [30, 18], [0, 46], [-30, 18], [-52, -12], [-48, -40], [-22, -48]];
+export function Deco({ w, h, busy }: DecoProps) {
+  const t = useHol(), [on, setOn] = useState<number[]>([]), full = on.length === H.length, wide = w > 760, k = busy ? 0.95 : Math.min(1.5, Math.max(0.8, h / 380)), cx = busy ? (wide ? w * 0.955 : w * 0.26) : wide ? w * 0.52 : w * 0.5, cy = busy ? (wide ? h * 0.3 : h * 0.57) : h * (wide ? 0.24 : 0.3), pts = H.map(([x, y]) => [cx + x * k, cy + y * k] as const);
+  const hit = (i: number, e: React.MouseEvent) => { if (on.includes(i)) return; burst(e.clientX || cx, e.clientY || cy, { n: 9, colors: C, kinds: ["star", "heart"], power: 140, up: 40, size: 9, life: 1.1 }); setOn((o) => { const n = [...o, i]; if (n.length === H.length) setTimeout(() => burst(innerWidth / 2, innerHeight * 0.35, { n: 90, colors: C, kinds: ["heart", "petal"], power: 560, g: 260, size: 15, life: 3 }), 350); return n; }); };
+  return <><svg width={w} height={h} className="pointer-events-none absolute inset-0">{pts.map((p, i) => { const q = pts[(i + 1) % pts.length]!; return on.includes(i) && on.includes((i + 1) % pts.length) && <motion.path key={i} d={`M${p[0]} ${p[1]}L${q[0]} ${q[1]}`} stroke="#FFD3D8" strokeWidth="1.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} />; })}{full && <motion.path initial={{ opacity: 0 }} animate={{ opacity: 0.35 }} transition={{ delay: 0.3, duration: 0.8 }} d={"M" + pts.map((p) => p.join(" ")).join("L") + "Z"} fill="#F08BA5" />}</svg>
+    {pts.map((p, i) => <button key={i} type="button" aria-label={`${t.star} ${i + 1}`} aria-pressed={on.includes(i)} onClick={(e) => hit(i, e)} className="absolute z-[6] grid size-9 place-items-center rounded-full" style={{ left: p[0] - 18, top: p[1] - 18 }}><svg viewBox="-13 -13 26 26" className={on.includes(i) ? "pop size-6" : "twinkle size-3.5"} style={{ filter: on.includes(i) ? "drop-shadow(0 0 7px #FFB6C6)" : undefined }}><path d="M0-13 2.6-2.6 13 0 2.6 2.6 0 13-2.6 2.6-13 0-2.6-2.600Z" fill={on.includes(i) ? "#FFE3E8" : "#fff"} /></svg></button>)}
+    {full && <motion.p role="status" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }} className="absolute z-[6] max-w-[250px] rounded-control bg-[#2A1236]/85 px-4 py-2.5 text-center text-sm leading-snug text-white" style={{ left: Math.max(10, Math.min(w - 260, cx - 125)), top: cy + 62 * k }}>{t.heart}</motion.p>}</>;
+}
+export function Toy() { useBlankTap((x, y) => burst(x, y, { n: 14, colors: C, kinds: ["heart"], power: 170, up: 130, g: -40, size: 13, life: 1.6 })); return null; }

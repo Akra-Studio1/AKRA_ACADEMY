@@ -24,7 +24,7 @@ export function CourseTile({ c }: { c: CourseSummary }) {
   return (
     <Card className="fx flex h-full flex-col overflow-hidden">
       <div className="-mx-5 -mt-5 mb-1 h-36 overflow-hidden sm:-mx-6 sm:-mt-6"><Landscape quiet style={L.terrain} seed={L.seed} peak={[0.72, 0.3]} className="absolute inset-0">{(s) => (c.state ? <Climb spot={s} percent={c.percent} /> : null)}</Landscape>
-        <span className="absolute left-5 top-4 grid size-10 place-items-center rounded-control border border-white/30 bg-white/15 text-white"><I className="size-5" /></span>{c.state && <Badge tone={STATE_TONE[c.state]} className="absolute right-4 top-4 border-white/60 bg-white">{a[`st_${c.state}`]}</Badge>}
+        <span className="absolute left-5 top-4 grid size-10 place-items-center rounded-control border border-white/30 bg-white/15 text-white"><I className="size-5" /></span>{c.state && <Badge tone={STATE_TONE[c.state]} className="absolute right-4 top-4 border-white/60 bg-surface">{a[`st_${c.state}`]}</Badge>}
         <h3 className="absolute bottom-3 left-5 text-2xl font-semibold text-white [text-shadow:0_2px_14px_rgb(0_0_0/.5)]">{c.name}</h3></div>
       {c.state ? <><div className="mt-3 flex items-center gap-3"><Bar value={c.percent} className="flex-1" label={a.progress} /><span className="text-sm font-semibold tabular-nums text-ink">{c.percent}%</span></div>
         <p className="mt-2 text-sm text-ink-muted">{a.lessons_done}: <span className="tabular-nums">{c.done} {a.of} {c.total}</span></p><div className="mt-1 min-h-5"><AccessLine c={c} /></div></>
@@ -82,7 +82,7 @@ function Body({ c, reload }: { c: CourseDetail; reload: () => void }) {
 }
 /** Лагерь модуля: кольцо заполняется с каждым пройденным уроком. */
 function Ring({ value, done, here, className, children }: { value: number; done: boolean; here: boolean; className?: string; children: React.ReactNode }) {
-  return <span className={cn("z-10 grid size-11 place-items-center rounded-full font-display font-semibold tabular-nums sm:size-12", done ? "bg-[var(--btn)] text-[var(--btn-ink)]" : "bg-surface text-ink", here && !done && "shadow-[0_0_0_7px_rgb(var(--glow)/.2)]", className)}>
+  return <span className={cn("z-10 grid size-11 place-items-center rounded-full font-display font-semibold tabular-nums sm:size-12", done ? "[background:var(--btn)] text-[var(--btn-ink)]" : "bg-surface text-ink", here && !done && "shadow-[0_0_0_7px_rgb(var(--glow)/.2)]", className)}>
     <svg viewBox="0 0 48 48" className="absolute inset-0 -rotate-90" aria-hidden><circle cx="24" cy="24" r="22" fill="none" stroke="var(--color-border-input)" strokeOpacity=".55" strokeWidth="2.5" /><motion.circle cx="24" cy="24" r="22" fill="none" stroke="var(--holiday-accent)" strokeWidth="3" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: value / 100, opacity: value ? 1 : 0 }} transition={{ duration: 0.9, ease: "easeOut" }} /></svg>
     {done ? <Check className="size-5" strokeWidth={3} /> : children}</span>;
 }

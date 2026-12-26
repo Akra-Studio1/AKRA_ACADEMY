@@ -1,1 +1,33 @@
-export const Back = () => null, Deco = () => null;
+// 13 августа, Royal AKRA: чёрный мрамор с золотыми прожилками, корона на вершине. Без сказочности: тёмные поверхности, тонкие золотые линии.
+import { useEffect, useId, useMemo, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { Particles, type Flow } from "@/scene/Particles";
+import { burst, salute } from "@/scene/fx";
+import { rnd } from "@/scene/terrain";
+import { useHol } from "@/i18n/holiday";
+import type { BackProps, DecoProps } from "./index";
+import { Fig, useBlankTap, v } from "./kit";
+const G = ["#F6DC94", "#E2B95A", "#FFF6D8", "#B98A35"], DUST: Flow = { n: 46, colors: G, kinds: ["star", "dot"], size: [2, 8], vy: [-16, -4], sway: 8, spin: 0.2, alpha: [0.25, 0.8] };
+/** Корона: золото, камни, бархат. Одна форма для горы, медальона и церемонии. */
+export function Crown({ gems = true }: { gems?: boolean }) {
+  const id = "c" + useId().replace(/[^a-z0-9]/gi, ""); return <svg viewBox="0 0 200 150" className="size-full overflow-visible"><defs><linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#FFF4C9" /><stop offset=".35" stopColor="#E2B04A" /><stop offset=".55" stopColor="#FFE9A6" /><stop offset="1" stopColor="#96651B" /></linearGradient><linearGradient id={id + "v"} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#8B3FA8" /><stop offset="1" stopColor="#3C1550" /></linearGradient></defs>
+    <path d="M34 104C40 70 70 48 100 42c30 6 60 28 66 62Z" fill={`url(#${id}v)`} /><path d="M20 108 8 40 52 76 70 18l30 48 30-48 18 58 44-36-12 68Z" fill={`url(#${id})`} stroke="#7A4F12" strokeWidth="2" strokeLinejoin="round" /><path d="M20 108 8 40 52 76 70 18l30 48v42Z" fill="#fff" opacity=".16" />
+    <path d="M18 104h164l-5 32c-26 9-128 9-154 0Z" fill={`url(#${id})`} stroke="#7A4F12" strokeWidth="2" /><path d="M20 112c50 8 110 8 160 0M24 131c44 8 108 8 152 0" fill="none" stroke="#7A4F12" strokeOpacity=".6" strokeWidth="1.6" />
+    {gems && <><g stroke="#7A4F12" strokeWidth="1.4">{[[8, 36, "#F7E6B4"], [70, 14, "#F7E6B4"], [130, 14, "#F7E6B4"], [192, 36, "#F7E6B4"]].map(([x, y, c]) => <circle key={x} cx={x} cy={y} r="7" fill={c as string} />)}<path d="M100 40 112 54 100 72 88 54Z" fill="#4FB7E8" /><ellipse cx="100" cy="122" rx="12" ry="8" fill="#D43D57" /><ellipse cx="58" cy="120" rx="8" ry="6" fill="#4FB7E8" /><ellipse cx="142" cy="120" rx="8" ry="6" fill="#4FB7E8" /></g><path d="M94 47l6-5 4 5-5 9Z" fill="#fff" opacity=".6" /><path d="M94 118q5-3 10-1" stroke="#fff" strokeOpacity=".8" strokeWidth="2" fill="none" /></>}</svg>;
+}
+export function Back({ calm }: BackProps) {
+  const veins = useMemo(() => { const r = rnd(8); return Array.from({ length: 9 }, () => { let x = r() * 1440, y = -20, d = `M${x} ${y}`; while (y < 920) { x += (r() - 0.42) * 170; y += 40 + r() * 90; d += `L${x.toFixed(0)} ${y.toFixed(0)}`; if (r() > 0.72) d += `l${((r() - 0.5) * 220).toFixed(0)} ${(r() * 90).toFixed(0)}M${x.toFixed(0)} ${y.toFixed(0)}`; } return d; }); }, []);
+  return <><div className="absolute inset-0" style={{ background: "radial-gradient(50vw 50vh at 78% 8%, rgb(140 80 180 / .32), transparent 70%), radial-gradient(60vw 50vh at 10% 95%, rgb(200 150 60 / .16), transparent 70%)" }} /><svg className="absolute inset-0 h-full w-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none"><defs><linearGradient id="vein" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#F6DC94" /><stop offset=".5" stopColor="#8D6A2E" /><stop offset="1" stopColor="#F0C862" /></linearGradient></defs>{veins.map((d, i) => <path key={i} d={d} stroke="url(#vein)" strokeWidth={i % 3 ? 0.8 : 1.9} strokeLinejoin="bevel" opacity={i % 3 ? 0.3 : 0.5} />)}</svg>{!calm && <Particles f={DUST} />}</>;
+}
+export function Deco({ w, h, peak }: DecoProps) {
+  const t = useHol(), [n, setN] = useState(0), s = Math.min(210, h * 0.42, w * 0.42);
+  return <><Fig x={peak[0] - s} y={peak[1] - s * 0.95} w={s * 2} h={s * 2} d={-3}><g className="medal-rays" style={v({ transformOrigin: `${s}px ${s * 0.9}px` })}>{Array.from({ length: 24 }, (_, i) => <path key={i} d={`M${s} ${s * 0.9}L${s - 6 - (i % 2) * 5} ${-s * 0.15}h${12 + (i % 2) * 10}Z`} transform={`rotate(${i * 15} ${s} ${s * 0.9})`} fill="#F0C862" opacity={i % 2 ? 0.1 : 0.17} />)}</g></Fig>
+    <motion.div key={n} initial={{ y: -h * 0.6, rotate: -14, opacity: 0 }} animate={{ y: 0, rotate: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 70, damping: 11, delay: n ? 0 : 0.6 }} className="absolute inset-0 z-[6]" style={{ pointerEvents: "none" }}><button type="button" aria-label={t.crown} onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, { n: 80, colors: G, kinds: ["coin", "star"], power: 520, size: 12, life: 2.4 }); setN((x) => x + 1); }} className="par pointer-events-auto absolute" style={v({ left: peak[0] - s * 0.42, top: peak[1] - s * 0.55, width: s * 0.84, height: s * 0.63, "--d": 4, filter: "drop-shadow(0 12px 22px rgb(0 0 0 / .55))" })}><Crown /></button></motion.div></>;
+}
+export function Toy() {
+  const t = useHol(), [on, setOn] = useState(false); useBlankTap((x, y) => burst(x, y, { n: 18, colors: G, kinds: ["star", "coin"], power: 230, up: 110, size: 9, life: 1.5 }));
+  useEffect(() => { if (!on) return; salute(G, 6); const id = setTimeout(() => setOn(false), 4600); return () => clearTimeout(id); }, [on]);
+  return <><motion.button type="button" aria-label={t.crown} onClick={() => setOn(true)} whileHover={{ scale: 1.08, rotate: -6 }} whileTap={{ scale: 0.94 }} className="fixed bottom-20 left-4 z-30 grid size-16 place-items-center rounded-full border border-[#E2B95A] bg-[#19141F] p-3 shadow-[0_0_26px_rgb(240_200_98/.45)] lg:bottom-6 lg:left-auto lg:right-6"><Crown gems={false} /></motion.button>
+    <AnimatePresence>{on && <motion.div role="status" className="fixed inset-0 z-[84] grid place-items-center bg-[#0C0910]/85 text-center text-[#F8F0DC]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOn(false)}><div className="px-6"><motion.div initial={{ y: "-70vh", rotate: 30 }} animate={{ y: 0, rotate: 0 }} transition={{ type: "spring", stiffness: 60, damping: 10 }} className="mx-auto w-[min(320px,68vw)] drop-shadow-[0_24px_50px_rgb(240_200_98/.45)]"><Crown /></motion.div>
+      <motion.p initial={{ opacity: 0, letterSpacing: ".4em" }} animate={{ opacity: 1, letterSpacing: "-.02em" }} transition={{ delay: 0.7, duration: 1 }} className="mt-9 font-display text-[clamp(2rem,6vw,4rem)] font-semibold leading-tight text-[#F6DC94]">{t.crown_t}</motion.p><motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3 }} className="mt-3 text-lg text-[#C3B599]">{t.crown_s}</motion.p></div></motion.div>}</AnimatePresence></>;
+}

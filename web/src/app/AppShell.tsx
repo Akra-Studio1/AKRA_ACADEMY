@@ -19,9 +19,9 @@ export function SideNav({ items, id }: { items: NavItem[]; id: string }) {
   return <nav className="flex flex-col gap-0.5">{items.map(({ to, label, icon: I, badge, end }) => {
     const on = end ? pathname === to : pathname.startsWith(to);
     return <NavLink key={to} to={to} end={end} className={cn("relative flex items-center gap-3 rounded-control px-3 py-2.5 text-[15px] transition-colors", on ? "font-semibold text-ink" : "text-ink-muted hover:bg-ink/4 hover:text-ink")}>
-      {on && <motion.span layoutId={id} transition={tr.slow} className="absolute inset-0 rounded-control border border-line bg-surface card-face" />}
+      {on && <motion.span layoutId={id} transition={tr.slow} className="absolute inset-0 rounded-control card-face no-deco border border-line" />}
       <I className={cn("relative size-[18px]", on && "text-sage-800")} /><span className="relative flex-1">{label}</span>
-      {!!badge && <span className="relative min-w-5 rounded-full bg-lavender-700 px-1.5 text-center text-xs font-semibold leading-5 text-white">{badge}</span>}
+      {!!badge && <span className="relative min-w-5 rounded-full bg-[#6A5A89] px-1.5 text-center text-xs font-semibold leading-5 text-white">{badge}</span>}
     </NavLink>; })}</nav>;
 }
 export function Shell({ items, tabs, id, top, foot, children }: { items: NavItem[]; tabs: NavItem[]; id: string; top?: ReactNode; foot?: ReactNode; children: ReactNode }) {
@@ -35,7 +35,7 @@ export function Shell({ items, tabs, id, top, foot, children }: { items: NavItem
         <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-6 sm:px-6 lg:px-8 lg:pb-16 lg:pt-10"><Suspense fallback={<div className="grid place-items-center py-24"><Loader size="sm" /></div>}><motion.div key={pathname} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={tr.page}>{children}</motion.div></Suspense></main>
       </div>
       <nav className="fixed inset-x-0 bottom-0 z-40 grid border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden" style={{ gridTemplateColumns: `repeat(${tabs.length + 1}, 1fr)` }}>
-        {tabs.map(({ to, label, icon: I, badge, end }) => { const on = end ? pathname === to : pathname.startsWith(to); return <Link key={to} to={to} aria-current={on ? "page" : undefined} className={cn("relative flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium", on ? "text-sage-800" : "text-ink-muted")}><I className="size-5" />{label}{!!badge && <span className="absolute right-[calc(50%-20px)] top-1 min-w-4 rounded-full bg-lavender-700 px-1 text-center text-[10px] font-semibold leading-4 text-white">{badge}</span>}</Link>; })}
+        {tabs.map(({ to, label, icon: I, badge, end }) => { const on = end ? pathname === to : pathname.startsWith(to); return <Link key={to} to={to} aria-current={on ? "page" : undefined} className={cn("relative flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium", on ? "text-sage-800" : "text-ink-muted")}><I className="size-5" />{label}{!!badge && <span className="absolute right-[calc(50%-20px)] top-1 min-w-4 rounded-full bg-[#6A5A89] px-1 text-center text-[10px] font-semibold leading-4 text-white">{badge}</span>}</Link>; })}
         <button onClick={() => setMore(true)} className="flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-ink-muted"><Ellipsis className="size-5" />{a.more}</button>
       </nav>
       <AnimatePresence>{more && <>

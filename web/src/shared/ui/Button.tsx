@@ -8,7 +8,7 @@ export const button = cva(
   {
     variants: {
       variant: {
-        primary: "bg-[var(--btn)] text-[var(--btn-ink)] shadow-[inset_0_1px_0_rgb(255_255_255/.22),0_10px_20px_-12px_rgb(var(--glow)/1)] hover:bg-[var(--btn-hover)]",
+        primary: "[background:var(--btn)] text-[var(--btn-ink)] shadow-[inset_0_1px_0_rgb(255_255_255/.22),0_10px_20px_-12px_rgb(var(--glow)/1)] hover:[background:var(--btn-hover)]",
         secondary: "border border-border-input text-ink bg-surface/50 hover:bg-surface",
         ghost: "text-ink hover:bg-ink/5",
         onScene: "border border-white/45 bg-white/10 text-white hover:bg-white/20",

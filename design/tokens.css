@@ -48,7 +48,7 @@
   --page-a: #DFE7DE; --page-b: #E9E6F0; --page-c: #E6EBE3;
   --contour: 92 115 98; --contour-2: 106 90 137; --contour-alpha: .2;
   --glow: 130 116 157;
-  --px: 0; --py: 0;
+  --edge: rgb(255 255 255 / .55); --px: 0; --py: 0;
 }
 :focus-visible { outline: 2px solid var(--color-sage-800); outline-offset: 2px; }
 

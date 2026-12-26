@@ -41,7 +41,7 @@ export function HolidayGreeting() {
   const close = () => { if (!preview) store.set(key, "1"); setOpen(false); };
   return <>
     <AnimatePresence>{open && h && (
-      <motion.div role="status" initial={{ opacity: 0, y: 24, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 260, damping: 22 } }} exit={{ opacity: 0, y: 8, transition: tr.fast }} className="card-face fixed inset-x-4 bottom-20 z-50 mx-auto flex max-w-md items-start gap-3 rounded-card border border-line p-4 sm:inset-x-auto sm:right-6 lg:bottom-6">
+      <motion.div role="status" initial={{ opacity: 0, y: 24, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 260, damping: 22 } }} exit={{ opacity: 0, y: 8, transition: tr.fast }} className="card-face no-deco fixed inset-x-4 bottom-20 z-50 mx-auto flex max-w-md items-start gap-3 rounded-card border border-line p-4 sm:inset-x-auto sm:right-6 lg:bottom-6">
         <span className="mt-1 size-3 shrink-0 rotate-45 rounded-[3px]" style={{ background: "var(--holiday-accent)" }} /><p className="flex-1 text-[15px] leading-snug text-ink">{t[h.greet]}</p>
         <button onClick={close} aria-label={t.holiday_close} className="rounded-sm p-1 text-ink-muted hover:text-ink"><X className="size-4" /></button></motion.div>)}</AnimatePresence>
     {preview && <button onClick={stop} className="fixed left-1/2 top-2 z-[80] flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-charcoal px-3.5 py-1.5 text-xs font-medium text-ivory shadow-lg"><EyeOff className="size-3.5" />{h?.name}</button>}
