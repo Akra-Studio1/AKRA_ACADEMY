@@ -15,11 +15,13 @@ export type Quote = { course_id: string; base: number; percent: number; final: n
 export type HistoryData = { days: Record<string, number>; events: { at: string; source: "task" | "achievement" | "manual"; amount: number; note: string | null; kind: "video" | "interactive" | "practice" | "recap" | null; lesson: LessonRef | null; name: string | null }[] };
 export type Question = { type: "single" | "multi" | "order" | "match" | "number" | "text" | "check" | "open"; q: string; options?: string[]; right?: string[]; code?: string; min?: number; unit?: string };
 export type TaskKind = "video" | "interactive" | "practice" | "recap";
-export type LessonTask = { id: string; kind: TaskKind; ap: number; required: boolean; title: string | null; questions: Question[] | null; pass: number; at: number | null; got: boolean; skipped: boolean; attempts: number; best: number | null };
+export type LessonTask = { id: string; kind: TaskKind; ap: number; required: boolean; title: string | null; questions: Question[] | null; locked?: boolean; pass: number; at: number | null; got: boolean; skipped: boolean; attempts: number; best: number | null };
 export type LessonData = { id: string; n: string; title: string; goal: string | null; course: { id: string; name: string }; module: { n: number; title: string }; prev: LessonRef | null; next: LessonRef | null; state: "ok" | "no_access" | "not_ready" | "lang_missing"; langs?: ("ru" | "kk" | "en")[]; lang: "ru" | "kk" | "en";
   version: string; body: string | null; video_ref: string; subtitles_ref: string | null; duration: number; position: number; position_at: string | null; watched: number; video_done: boolean; done: boolean; tasks: LessonTask[] };
 export type NewAch = { id: string; no: number; rarity: RarityId; icon: string; ap: number; name: string | null };
-export type Verdict = { passed: boolean; score: number; max: number; results: boolean[]; attempt: number; ap: number; hint: string | null; explanation: string | null; lesson_completed: boolean; achievements: NewAch[] };
+export type Verdict = { passed: boolean; score: number; max: number; results: boolean[]; attempt: number; ap: number; hint: string | null; explanation: string | null; answers?: unknown[] | null; lesson_completed: boolean; achievements: NewAch[] };
+/** Ответ open_interactive: вопросы или сколько секунд фрагмента осталось посмотреть. */
+export type Gate = { open: true; title?: string; questions?: Question[] } | { open: false; at?: number; from: number; need: number };
 export type Beat = { accepted: boolean; watched_seconds: number; confirmed_50: boolean; ap: number; lesson_completed: boolean; achievements: NewAch[] };
 export type Ach = { no: number; rarity: RarityId; ap: number; secret?: true; id?: string; icon?: string; name?: string; text?: string; at?: string | null; three_courses?: boolean; for_discount?: boolean; goal?: number; value?: number; claimed?: boolean | null; reward_ready?: boolean | null };
 export type Material = { kind: string; title: string; body: string | null; resource_ref: string | null };

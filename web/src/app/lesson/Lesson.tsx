@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowRight, BookOpenCheck, Check, ChevronDown, CircleCheck, Clock3, Languages, MousePointerClick, PencilLine, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpenCheck, Check, ChevronDown, CircleCheck, Clock3, Languages, Lock, MousePointerClick, PencilLine, Play } from "lucide-react";
 import { useApp } from "@/i18n/app";
 import { useI18n } from "@/i18n/I18n";
 import { LANGS } from "@/i18n/strings";
@@ -12,6 +12,7 @@ import { Badge, Bar, Card, Empty, Load, Skeleton } from "@/shared/ui/kit";
 import { Prose } from "@/shared/ui/Prose";
 import { t as tr } from "@/shared/motion/presets";
 import { cn } from "@/lib/cn";
+import { clock } from "@/lib/format";
 import type { Beat, LessonData, LessonTask, TaskKind, Verdict } from "../types";
 import { Player } from "./Player";
 import { MentorPanel } from "../Mentor";
@@ -34,22 +35,22 @@ function View({ d }: { d: LessonData }) {
   return <>{head}<Empty icon={Clock3} title={a.l_not_ready} text={a.l_not_ready_t}>{back}</Empty></>;
 }
 function Ready({ d }: { d: LessonData }) {
-  const { a } = useApp(), reward = useRewards(), [tasks, setTasks] = useState(d.tasks), [watched, setWatched] = useState(d.watched), [half, setHalf] = useState(d.video_done), [done, setDone] = useState(d.done), [open, setOpen] = useState<string | null>(null), [tab, setTab] = useState<"tasks" | "text" | "mentor">("tasks"), panel = useRef<HTMLDivElement>(null);
+  const { a } = useApp(), reward = useRewards(), [tasks, setTasks] = useState(d.tasks), [watched, setWatched] = useState(d.watched), [half, setHalf] = useState(d.video_done), [done, setDone] = useState(d.done), [open, setOpen] = useState<string | null>(null), [tab, setTab] = useState<"tasks" | "text" | "mentor">("tasks"), panel = useRef<HTMLDivElement>(null), [jump, setJump] = useState<{ t: number; k: number } | null>(null), cues = tasks.filter((t) => t.kind === "interactive" && t.at !== null).map((t) => t.at!).sort((x, y) => x - y);
   const finish = (x: { lesson_completed: boolean; achievements: Verdict["achievements"] }) => { if (x.lesson_completed) setDone(true); reward(x.achievements); };
   const beat = (b: Beat) => { setWatched(b.watched_seconds); if (b.confirmed_50) setHalf(true); finish(b); };
   const verdict = (t: LessonTask) => (v: Verdict) => { setTasks((l) => l.map((x) => (x.id === t.id ? { ...x, got: x.got || v.passed, attempts: v.attempt, best: Math.max(x.best ?? 0, v.score) } : x))); finish(v); };
   const skip = (t: LessonTask) => { setTasks((l) => l.map((x) => (x.id === t.id ? { ...x, skipped: true } : x))); void rpc("skip_task", { p_task: t.id, p_version: d.version }).catch(() => {}); };
-  const video = tasks.find((t) => t.kind === "video"), rest = tasks.filter((t) => t.kind !== "video" && t.questions), ap = rest.reduce((s, t) => s + (t.got ? t.ap : 0), 0) + (half ? video?.ap ?? 0 : 0), missed = rest.some((t) => !t.got), name = { interactive: a.l_question, practice: "", recap: "", video: "" };
+  const video = tasks.find((t) => t.kind === "video"), rest = tasks.filter((t) => t.kind !== "video" && (t.questions || t.locked)), ap = rest.reduce((s, t) => s + (t.got ? t.ap : 0), 0) + (half ? video?.ap ?? 0 : 0), missed = rest.some((t) => !t.got), name = { interactive: a.l_question, practice: "", recap: "", video: "" };
   const wasDone = useRef(d.done); useEffect(() => { if (done && !wasDone.current) { wasDone.current = true; panel.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }); } }, [done]);
   return (
     <>
-      <Player lesson={d} tasks={tasks} onBeat={beat} onSkip={skip} renderTask={(t, resume, sk) => <><p className="mb-1 flex items-center gap-2 text-sm font-medium text-lavender-700"><MousePointerClick className="size-4" />{t.title}<span className="ml-auto font-semibold text-sage-800">{!t.got && `+${t.ap} AP`}</span></p><div className="mt-3"><TaskForm key={t.id} compact task={t} version={d.version} onResult={verdict(t)} onSkip={sk} onClose={resume} closeLabel={a.l_continue} /></div></>} />
+      <Player lesson={d} tasks={tasks} onBeat={beat} onSkip={skip} jump={jump} onOpen={(t) => setTasks((l) => l.map((x) => (x.id === t.id ? t : x)))} renderTask={(t, resume, sk) => <><p className="mb-1 flex items-center gap-2 text-sm font-medium text-lavender-700"><MousePointerClick className="size-4" />{t.title}<span className="ml-auto font-semibold text-sage-800">{!t.got && `+${t.ap} AP`}</span></p><div className="mt-3"><TaskForm key={t.id} compact task={t} version={d.version} onResult={verdict(t)} onSkip={sk} onClose={resume} closeLabel={a.l_continue} /></div></>} />
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_300px] lg:items-start">
         <div className="min-w-0">
           <div role="tablist" className="mb-4 flex gap-6 border-b border-line">{([["tasks", a.l_tasks], ["text", a.l_text], ["mentor", a.mentor]] as const).filter(([k]) => k !== "text" || d.body).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("relative -mb-px pb-3 text-[15px] font-medium transition-colors", tab === k ? "text-ink" : "text-ink-muted hover:text-ink")}>{l}{tab === k && <motion.span layoutId="lesson-tab" transition={tr.slow} className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-sage-700" />}</button>)}</div>
           {tab === "mentor" ? <MentorPanel lesson={d.id} /> : tab === "text" ? <Card className="sm:p-8"><Prose text={d.body!} /></Card> : <ul className="space-y-3">
             <Row icon={Play} title={a.l_video} hint={half ? undefined : a.l_video_hint} ap={video?.ap ?? 0} got={half} />
-            {rest.map((t) => <Row key={t.id} icon={ICON[t.kind]} title={t.title ?? name[t.kind]} hint={t.required && !t.got ? a.l_required : undefined} ap={t.ap} got={t.got} skipped={t.skipped} open={open === t.id} onOpen={() => setOpen(open === t.id ? null : t.id)}><TaskForm task={t} version={d.version} onResult={verdict(t)} onClose={() => setOpen(null)} closeLabel={a.close} /></Row>)}</ul>}
+            {rest.map((t) => t.locked ? <li key={t.id} className="flex items-center gap-3.5 rounded-card border border-dashed border-border-input/70 bg-surface/50 p-4"><span className="grid size-10 shrink-0 place-items-center rounded-control bg-ground text-ink-muted"><Lock className="size-5" /></span><span className="min-w-0 flex-1"><span className="block font-medium leading-snug text-ink">{t.title}</span><span className="block text-sm text-ink-muted">{a.l_locked.replace("{t}", clock(t.at ?? 0))}</span></span><Button size="sm" variant="secondary" onClick={() => setJump({ t: cues.filter((x) => x < (t.at ?? 0)).at(-1) ?? 0, k: Date.now() })}>{a.l_goto}</Button></li> : <Row key={t.id} icon={ICON[t.kind]} title={t.title ?? name[t.kind]} hint={t.required && !t.got ? a.l_required : undefined} ap={t.ap} got={t.got} skipped={t.skipped} open={open === t.id} onOpen={() => setOpen(open === t.id ? null : t.id)}><TaskForm task={t} version={d.version} onResult={verdict(t)} onClose={() => setOpen(null)} closeLabel={a.close} /></Row>)}</ul>}
         </div>
         <div ref={panel} className="lg:sticky lg:top-6"><Card className={cn("transition-colors", done && "border-sage-700/40 bg-sage/10")}>
           <AnimatePresence initial={false}>{done && <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto", transition: tr.slow }} className="overflow-hidden"><p className="flex items-center gap-2 text-lg font-semibold text-sage-800"><CircleCheck className="size-6" />{a.l_finished}</p><p className="mt-1 text-[15px] leading-snug text-ink">{a.l_finished_t.replace("{x}", String(ap))} {missed && a.l_missed}</p><div className="my-4 border-t border-sage-700/20" /></motion.div>}</AnimatePresence>

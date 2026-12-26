@@ -124,12 +124,14 @@ select public.owner_confirm_payment(:'o2') as e1 \gset
 reset role;
 
 -- ---------- Урок: ответы, AP, подсказки ----------
+-- Миграция 14: интерактив открыт, когда просмотрен фрагмент перед ним. Просмотр подставляем напрямую и потом убираем
+insert into public.video_watch_segments(user_id, lesson_version_id, start_sec, end_sec) values (:'s1', :'ver', 0, 31);
 select tst.as_user(:'s1'); set role authenticated;
 select tst.ok('После оплаты урок открыт, вопросы есть, ответов нет', (select x ->> 'state' = 'ok' and jsonb_array_length(x -> 'tasks') = 5 and x::text !~ 'explanation|"v":' from (select public.my_lesson(:'les') x) q));
 select tst.ok('Таблица ответов ученику не видна', (select count(*) from public.task_keys) = 0);
 select tst.ok('Сценарий диктора ученику не виден', (select count(*) from public.lesson_scripts) = 0);
 select public.submit_task('60000000-0000-0000-0000-000000000002', :'ver', '[0]', 7) as r1 \gset
-select tst.ok('Неверно: AP нет, есть подсказка, разбора ещё нет', (select not (r ->> 'passed')::boolean and (r ->> 'ap')::int = 0 and r ->> 'hint' = 'Его можно потрогать' and r ->> 'explanation' is null from (select :'r1'::jsonb r) q));
+select tst.ok('Неверно: AP нет, есть подсказка, объяснение и верный ответ', (select not (r ->> 'passed')::boolean and (r ->> 'ap')::int = 0 and r ->> 'hint' = 'Его можно потрогать' and r ->> 'explanation' is not null and r -> 'answers' = '[1]'::jsonb from (select :'r1'::jsonb r) q));
 select public.submit_task('60000000-0000-0000-0000-000000000002', :'ver', '[1]', 5) as r2 \gset
 select tst.ok('Верно: 15 AP и разбор', (select (r ->> 'passed')::boolean and (r ->> 'ap')::int = 15 and r ->> 'explanation' = 'Процессор — деталь' and (r ->> 'attempt')::int = 2 from (select :'r2'::jsonb r) q));
 select tst.ok('Повтор: верно, но AP больше нет', (select (r ->> 'passed')::boolean and (r ->> 'ap')::int = 0 from (select public.submit_task('60000000-0000-0000-0000-000000000002', :'ver', '[1]') r) q));
@@ -143,6 +145,7 @@ select tst.err('Не массив — отказ', format('select public.submit_
 select tst.err('Задание чужой версии не принимается', format('select public.submit_task(%L, %L, %L)', '60000000-0000-0000-0000-000000000004', (select id from public.lesson_versions limit 0), '[]'), 'NOT_FOUND');
 select tst.err('Самому записать AP нельзя', $$insert into public.ap_ledger(user_id, source, source_id, amount) values (auth.uid(), 'task', gen_random_uuid(), 100)$$, 'permission denied');
 select tst.ok('Практика сдана, урок ещё не завершён (видео не смотрел)', (select (r ->> 'ap')::int = 30 and not (r ->> 'lesson_completed')::boolean from (select public.submit_task('60000000-0000-0000-0000-000000000004', :'ver', '["Ноутбук с процессором и мышью", true]') r) q));
+reset role; delete from public.video_watch_segments where user_id = :'s1'; select tst.as_user(:'s1'); set role authenticated;
 
 -- ---------- Видео: позиция, скорость, язык ----------
 select public.record_watch_segment(:'ver', 0, 18) as w1 \gset

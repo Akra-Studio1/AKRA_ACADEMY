@@ -7,7 +7,7 @@ import { execFileSync, spawn } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync, createReadStream, statSync } from "node:fs";
 import http from "node:http"; import net from "node:net"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const HERE = path.dirname(fileURLToPath(import.meta.url)), BIN = process.env.AKRA_BIN ?? "/home/claude/sb", DATA = process.env.AKRA_DATA ?? "/tmp/akra-stand";
-const PORT = 54321, SITE = process.env.AKRA_SITE ?? "http://localhost:5173", SECRET = "akra-local-stand-only-secret-0000000000", PW = "local-only", DB = "akra_local", H = process.env.PGHOST ?? "/var/run/postgresql";
+const REST = Number(process.env.AKRA_REST ?? 3000), PORT = 54321, SITE = process.env.AKRA_SITE ?? "http://localhost:5173", SECRET = "akra-local-stand-only-secret-0000000000", PW = "local-only", DB = "akra_local", H = process.env.PGHOST ?? "/var/run/postgresql";
 const b64 = (x) => Buffer.from(typeof x === "string" ? x : JSON.stringify(x)).toString("base64url");
 const jwt = (role) => { const h = b64({ alg: "HS256", typ: "JWT" }) + "." + b64({ role, iss: "akra-local", iat: 1766600000, exp: 2082000000 }); return h + "." + createHmac("sha256", SECRET).update(h).digest("base64url"); };
 export const ANON = jwt("anon"), SERVICE = jwt("service_role");
@@ -45,7 +45,7 @@ net.createServer((s) => { let data = false, buf = ""; s.write("220 local\r\n");
 
 const run = (cmd, args, env, cwd) => { const p = spawn(cmd, args, { env: { ...process.env, ...env }, cwd, stdio: ["ignore", "inherit", "inherit"] }); process.on("exit", () => p.kill()); };
 run(path.join(BIN, "auth/auth"), ["serve"], authEnv(), path.join(BIN, "auth"));
-run(path.join(BIN, "pgrst/postgrest"), [], { PGRST_DB_URI: `postgres://authenticator:${PW}@127.0.0.1:5432/${DB}`, PGRST_DB_SCHEMAS: "public", PGRST_DB_ANON_ROLE: "anon", PGRST_JWT_SECRET: SECRET, PGRST_SERVER_PORT: "3000", PGRST_SERVER_HOST: "127.0.0.1", PGRST_LOG_LEVEL: "error" }, "/tmp");
+run(path.join(BIN, "pgrst/postgrest"), [], { PGRST_DB_URI: `postgres://authenticator:${PW}@127.0.0.1:5432/${DB}`, PGRST_DB_SCHEMAS: "public", PGRST_DB_ANON_ROLE: "anon", PGRST_JWT_SECRET: SECRET, PGRST_SERVER_PORT: String(REST), PGRST_SERVER_HOST: "127.0.0.1", PGRST_LOG_LEVEL: "error" }, "/tmp");
 for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => process.exit(0));
 
 // Мини-хранилище: права проверяет та же политика storage.objects, что и в Supabase (запрос к базе от имени пользователя)
@@ -73,6 +73,6 @@ http.createServer((req, res) => {
   if (!r) { res.writeHead(404); return res.end(); }
   if (r[1] === "storage") { url.pathname = r[2]; return storage(req, res, url).catch((e) => { console.error("storage:", e.message); res.writeHead(500, CORS); res.end("{}"); }); }
   const h = { ...req.headers, host: "localhost" }; if (r[1] === "rest" && !h.authorization && h.apikey) h.authorization = "Bearer " + h.apikey;
-  const p = http.request({ host: "127.0.0.1", port: r[1] === "auth" ? 9999 : 3000, path: (r[2] ?? "/") + url.search, method: req.method, headers: h }, (q) => { res.writeHead(q.statusCode, { ...q.headers, ...CORS }); q.pipe(res); });
+  const p = http.request({ host: "127.0.0.1", port: r[1] === "auth" ? 9999 : REST, path: (r[2] ?? "/") + url.search, method: req.method, headers: h }, (q) => { res.writeHead(q.statusCode, { ...q.headers, ...CORS }); q.pipe(res); });
   p.on("error", () => { res.writeHead(502, CORS); res.end("{}"); }); req.pipe(p);
 }).listen(PORT, "127.0.0.1", () => { writeFileSync(path.join(DATA, "keys.json"), JSON.stringify({ url: `http://localhost:${PORT}`, anon: ANON, service: SERVICE })); console.log(`Стенд: http://localhost:${PORT}`); });

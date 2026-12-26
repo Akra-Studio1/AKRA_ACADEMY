@@ -20,7 +20,9 @@ export function useTracker(version: string, lang: string, duration: number, onBe
     return {
       start: (t: number) => { from = t; },
       cut: (t: number, keep: boolean) => { if (from === null) return; const s = Math.floor(from), e = Math.min(Math.round(t), duration); from = keep ? e : null; if (e > s) { queue.push([s, e]); void flush(); } store.set(`akra.pos.${version}`, JSON.stringify([Math.round(t), Date.now()])); },
-      flush };
+      flush,
+      /** Дождаться, пока сервер примет все просмотренные отрезки (не дольше 6 секунд). */
+      settle: async () => { for (let i = 0; i < 60 && (busy || queue.length); i++) { if (!busy) void flush(); await new Promise((r) => setTimeout(r, 100)); } } };
   }, [version, lang, duration]);
   useEffect(() => { addEventListener("online", api.flush); return () => removeEventListener("online", api.flush); }, [api]);
   return { ...api, offline };
