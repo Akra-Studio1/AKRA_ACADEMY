@@ -2,7 +2,7 @@
 
 Образовательная платформа: курсы TechLab, FinWise, BizCore. Языки: RU, KK, EN.
 
-**Статус (21.12.2026):** документация и схема базы данных. Клиентского приложения пока нет, к запуску платформа **не готова**. Подробности — в `docs/audits/MASTER_PROGRESS_REPORT.md` и `docs/architecture/RELEASE_READINESS_CHECKLIST.md`.
+**Статус (26.12.2026):** предварительный показ. База в Supabase, сайт на Cloudflare (ветка `development` → `web/`), первые уроки. К продажам платформа **ещё не готова**. Подробности — в `docs/audits/MASTER_PROGRESS_REPORT.md` и `docs/architecture/RELEASE_READINESS_CHECKLIST.md`.
 
 ## Структура
 
@@ -35,7 +35,7 @@ python3 tools/check_open_decisions.py    # реестр решений без р
 
 ## Правила
 
-- Репозиторий **приватный**.
+- Репозиторий **публичный**: тексты уроков, ответы и ключи сюда не выкладываются.
 - Секреты не коммитятся: `.env*`, `.dev.vars`, ключи `service_role` и `sb_secret_`. Для браузера допустимы только `VITE_SUPABASE_URL` и `VITE_SUPABASE_ANON_KEY` — и то через переменные окружения, не в коде.
 - Миграции не применяются к Supabase без отдельного согласия владельца (`docs/architecture/DEPLOYMENT_GUIDE.md`).
 - Бизнес-правила меняются только через `docs/audits/OPEN_DECISIONS.md`.
