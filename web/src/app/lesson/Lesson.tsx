@@ -1,8 +1,8 @@
 // Экран урока: видео с заданиями, практика, закрепление, конспект и ход урока.
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowRight, BookOpenCheck, Check, ChevronDown, CircleCheck, Clock3, Languages, Lock, MousePointerClick, PencilLine, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpenCheck, Check, ChevronDown, CircleCheck, Clock3, FlaskConical, Languages, Lock, MousePointerClick, PencilLine, Play } from "lucide-react";
 import { useApp } from "@/i18n/app";
 import { useI18n } from "@/i18n/I18n";
 import { LANGS } from "@/i18n/strings";
@@ -18,6 +18,7 @@ import { Player } from "./Player";
 import { MentorPanel } from "../Mentor";
 import { useRewards } from "./Rewards";
 import { TaskForm } from "./TaskForm";
+import { LABS } from "@/labs";
 import { CountUp } from "@/shared/ui/CountUp";
 
 const ICON: Record<TaskKind, typeof Play> = { video: Play, interactive: MousePointerClick, practice: PencilLine, recap: BookOpenCheck };
@@ -35,7 +36,7 @@ function View({ d }: { d: LessonData }) {
   return <>{head}<Empty icon={Clock3} title={a.l_not_ready} text={a.l_not_ready_t}>{back}</Empty></>;
 }
 function Ready({ d }: { d: LessonData }) {
-  const { a } = useApp(), reward = useRewards(), [tasks, setTasks] = useState(d.tasks), [watched, setWatched] = useState(d.watched), [half, setHalf] = useState(d.video_done), [done, setDone] = useState(d.done), [open, setOpen] = useState<string | null>(null), [tab, setTab] = useState<"tasks" | "text" | "mentor">("tasks"), panel = useRef<HTMLDivElement>(null), [jump, setJump] = useState<{ t: number; k: number } | null>(null), cues = tasks.filter((t) => t.kind === "interactive" && t.at !== null).map((t) => t.at!).sort((x, y) => x - y);
+  const { a } = useApp(), reward = useRewards(), [tasks, setTasks] = useState(d.tasks), [watched, setWatched] = useState(d.watched), [half, setHalf] = useState(d.video_done), [done, setDone] = useState(d.done), [open, setOpen] = useState<string | null>(null), [tab, setTab] = useState<"tasks" | "lab" | "text" | "mentor">("tasks"), lab = LABS[`${d.course.id}/${d.n}`], panel = useRef<HTMLDivElement>(null), [jump, setJump] = useState<{ t: number; k: number } | null>(null), cues = tasks.filter((t) => t.kind === "interactive" && t.at !== null).map((t) => t.at!).sort((x, y) => x - y);
   const finish = (x: { lesson_completed: boolean; achievements: Verdict["achievements"] }) => { if (x.lesson_completed) setDone(true); reward(x.achievements); };
   const beat = (b: Beat) => { setWatched(b.watched_seconds); if (b.confirmed_50) setHalf(true); finish(b); };
   const verdict = (t: LessonTask) => (v: Verdict) => { setTasks((l) => l.map((x) => (x.id === t.id ? { ...x, got: x.got || v.passed, attempts: v.attempt, best: Math.max(x.best ?? 0, v.score) } : x))); finish(v); };
@@ -47,8 +48,8 @@ function Ready({ d }: { d: LessonData }) {
       <Player lesson={d} tasks={tasks} onBeat={beat} onSkip={skip} jump={jump} onOpen={(t) => setTasks((l) => l.map((x) => (x.id === t.id ? t : x)))} renderTask={(t, resume, sk) => <><p className="mb-1 flex items-center gap-2 text-sm font-medium text-lavender-700"><MousePointerClick className="size-4" />{t.title}<span className="ml-auto font-semibold text-sage-800">{!t.got && `+${t.ap} AP`}</span></p><div className="mt-3"><TaskForm key={t.id} compact task={t} version={d.version} onResult={verdict(t)} onSkip={sk} onClose={resume} closeLabel={a.l_continue} /></div></>} />
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_300px] lg:items-start">
         <div className="min-w-0">
-          <div role="tablist" className="mb-4 flex gap-6 border-b border-line">{([["tasks", a.l_tasks], ["text", a.l_text], ["mentor", a.mentor]] as const).filter(([k]) => k !== "text" || d.body).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("relative -mb-px pb-3 text-[15px] font-medium transition-colors", tab === k ? "text-ink" : "text-ink-muted hover:text-ink")}>{l}{tab === k && <motion.span layoutId="lesson-tab" transition={tr.slow} className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-sage-700" />}</button>)}</div>
-          {tab === "mentor" ? <MentorPanel lesson={d.id} /> : tab === "text" ? <Card className="sm:p-8"><Prose text={d.body!} /></Card> : <ul className="space-y-3">
+          <div role="tablist" className="no-bar mb-4 flex gap-6 overflow-x-auto overflow-y-hidden border-b border-line">{([["tasks", a.l_tasks], ["lab", a.l_lab], ["text", a.l_text], ["mentor", a.mentor]] as const).filter(([k]) => (k === "text" ? !!d.body : k === "lab" ? !!lab : true)).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("relative whitespace-nowrap pb-3 text-[15px] font-medium transition-colors", tab === k ? "text-ink" : "text-ink-muted hover:text-ink")}>{l}{tab === k && <motion.span layoutId="lesson-tab" transition={tr.slow} className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-sage-700" />}</button>)}</div>
+          {tab === "lab" && lab ? (half ? <Suspense fallback={<Skeleton className="h-96 rounded-panel" />}><lab.C /></Suspense> : <Empty icon={Lock} title={lab.title} text={`${lab.about} ${a.l_lab_lock}`} />) : tab === "mentor" ? <MentorPanel lesson={d.id} /> : tab === "text" ? <Card className="sm:p-8"><Prose text={d.body!} /></Card> : <ul className="space-y-3">{lab && <li><button type="button" onClick={() => setTab("lab")} className="fx flex w-full items-center gap-4 overflow-hidden rounded-card bg-charcoal p-4 text-left text-ivory sm:p-5"><span className="grid size-12 shrink-0 place-items-center rounded-control bg-white/10 text-[#FFE3A3]">{half ? <FlaskConical className="size-6" /> : <Lock className="size-5" />}</span><span className="min-w-0 flex-1"><span className="block text-sm text-ivory/75">{a.l_lab}</span><span className="block font-display text-lg font-semibold leading-snug">{lab.title}</span><span className="block text-[15px] leading-snug text-ivory/85">{half ? lab.about : a.l_lab_lock}</span></span><ArrowRight className="size-5 shrink-0" /></button></li>}
             <Row icon={Play} title={a.l_video} hint={half ? undefined : a.l_video_hint} ap={video?.ap ?? 0} got={half} />
             {rest.map((t) => t.locked ? <li key={t.id} className="flex items-center gap-3.5 rounded-card border border-dashed border-border-input/70 bg-surface/50 p-4"><span className="grid size-10 shrink-0 place-items-center rounded-control bg-ground text-ink-muted"><Lock className="size-5" /></span><span className="min-w-0 flex-1"><span className="block font-medium leading-snug text-ink">{t.title}</span><span className="block text-sm text-ink-muted">{a.l_locked.replace("{t}", clock(t.at ?? 0))}</span></span><Button size="sm" variant="secondary" onClick={() => setJump({ t: cues.filter((x) => x < (t.at ?? 0)).at(-1) ?? 0, k: Date.now() })}>{a.l_goto}</Button></li> : <Row key={t.id} icon={ICON[t.kind]} title={t.title ?? name[t.kind]} hint={t.required && !t.got ? a.l_required : undefined} ap={t.ap} got={t.got} skipped={t.skipped} open={open === t.id} onOpen={() => setOpen(open === t.id ? null : t.id)}><TaskForm task={t} version={d.version} onResult={verdict(t)} onClose={() => setOpen(null)} closeLabel={a.close} /></Row>)}</ul>}
         </div>

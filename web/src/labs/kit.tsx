@@ -1,0 +1,26 @@
+// Общие детали лабораторий: ползунок, число, миссия. Сами механики у каждого урока свои — файл на урок.
+import { useEffect, useId, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { CircleCheck, FlaskConical, Target } from "lucide-react";
+import { burst } from "@/scene/fx";
+import { cn } from "@/lib/cn";
+export const kzt = (n: number) => `${Math.round(n).toLocaleString("ru-RU")}\u00a0₸`;
+const MQ = matchMedia("(max-width:560px)");
+/** Телефон: схемы и графики рисуются в другом масштабе, чтобы подписи оставались читаемыми */
+export const useSmall = () => useSyncExternalStore((f) => { MQ.addEventListener("change", f); return () => MQ.removeEventListener("change", f); }, () => MQ.matches);
+export const TONE = ["#5C7362", "#6A5A89", "#C98A2E", "#3F6C96", "#A44F6A", "#8A8F3A"];
+export function Slide({ label, value, set, min, max, step = 1, fmt = String, color = "var(--color-sage-700)", hint }: { label: ReactNode; value: number; set: (n: number) => void; min: number; max: number; step?: number; fmt?: (n: number) => string; color?: string; hint?: string }) {
+  const id = useId(), p = ((value - min) / (max - min || 1)) * 100;
+  return <div><div className="flex items-baseline justify-between gap-3"><label htmlFor={id} className="text-[15px] text-ink">{label}</label><output htmlFor={id} className="shrink-0 font-display text-lg font-semibold tabular-nums text-ink">{fmt(value)}</output></div>
+    <input id={id} type="range" min={min} max={max} step={step} value={value} onChange={(e) => set(Number(e.target.value))} aria-valuetext={fmt(value)} className="lab-range mt-1.5 w-full" style={{ "--c": color, "--p": `${p}%` } as React.CSSProperties} />{hint && <p className="text-[13px] leading-snug text-ink-muted">{hint}</p>}</div>;
+}
+export const Num = ({ label, value, tone, big }: { label: string; value: ReactNode; tone?: "good" | "bad"; big?: boolean }) => <div><p className="text-sm text-ink-muted">{label}</p><p className={cn("font-display font-semibold tabular-nums leading-tight", big ? "text-[clamp(1.6rem,5vw,2.4rem)]" : "text-xl", tone === "good" ? "text-success-700" : tone === "bad" ? "text-error-700" : "text-ink")}>{value}</p></div>;
+/** Задача лаборатории. Без AP: очки даёт только практика урока, которую проверяет сервер. */
+export function Mission({ text, ok, done, hint }: { text: ReactNode; ok: boolean; done: ReactNode; hint?: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null), was = useRef(ok);
+  useEffect(() => { if (ok && !was.current) { const r = ref.current!.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) burst(r.left + 40, r.top + 30, { n: 34, colors: ["#FFE3A3", "#829887", "#B9AED0", "#FFFFFF"], kinds: ["star", "rect"], power: 300 }); } was.current = ok; }, [ok]);
+  return <div ref={ref} aria-live="polite" className={cn("rounded-card border-2 p-4 transition-colors duration-500 sm:p-5", ok ? "border-success-700/60 bg-success-700/12" : "border-dashed border-border-input bg-surface/60")}><p className="flex items-start gap-3 text-[15px] leading-relaxed text-ink"><motion.span key={String(ok)} initial={{ scale: 0.3, rotate: -40 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 320, damping: 16 }} className={cn("mt-0.5 shrink-0", ok ? "text-success-700" : "text-lavender-700")}>{ok ? <CircleCheck className="size-6" /> : <Target className="size-6" />}</motion.span><span><b className="font-display font-semibold">{ok ? "Получилось. " : "Задача. "}</b>{ok ? done : text}{!ok && hint && <span className="mt-1 block text-sm text-ink-muted">{hint}</span>}</span></p></div>;
+}
+export const Shell = ({ title, lead, children, note }: { title: string; lead: string; children: ReactNode; note?: string }) => <section className="card-face overflow-hidden rounded-panel border border-line"><header className="bg-charcoal px-5 py-5 text-ivory sm:px-7"><h2 className="flex items-center gap-2.5 text-2xl font-semibold"><FlaskConical className="size-6 text-[#FFE3A3]" />{title}</h2><p className="mt-1.5 max-w-2xl text-[15px] leading-relaxed text-ivory/85">{lead}</p></header><div className="space-y-6 p-5 sm:p-7">{children}{note && <p className="text-[13px] leading-relaxed text-ink-muted">{note}</p>}</div></section>;
+export const Chip = ({ on, onClick, children, disabled }: { on?: boolean; onClick?: () => void; children: ReactNode; disabled?: boolean }) => <button type="button" aria-pressed={on} disabled={disabled} onClick={onClick} className={cn("rounded-full border-2 px-3.5 py-1.5 text-sm font-medium transition-colors disabled:opacity-45", on ? "border-transparent [background:var(--btn)] text-[var(--btn-ink)]" : "border-line bg-surface text-ink hover:border-border-input")}>{children}</button>;
+export const Say = ({ k, children }: { k: string | number; children: ReactNode }) => <AnimatePresence mode="wait"><motion.p key={k} role="status" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className="rounded-control border-l-4 border-[var(--color-lavender-700)] bg-ground/80 px-4 py-3 text-[15px] leading-relaxed text-ink">{children}</motion.p></AnimatePresence>;

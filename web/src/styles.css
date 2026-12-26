@@ -54,3 +54,10 @@
 .case-mythic { background: radial-gradient(circle at 50% 42%, #7A5A1E, #17101F 70%); }
 .flame { transform-origin: 30px 50px; animation: flame 1.5s ease-in-out infinite alternate; }
 @keyframes flame { 0% { transform: scale(1, .94) skewX(2deg); } 40% { transform: scale(.96, 1.05) skewX(-3deg); } 100% { transform: scale(1.03, 1) skewX(3deg); } }
+/* Ползунок лабораторий: заполненная часть цветом статьи, крупная ручка под палец */
+.lab-range { -webkit-appearance: none; appearance: none; height: 34px; background: transparent; cursor: pointer; }
+.lab-range::-webkit-slider-runnable-track { height: 10px; border-radius: 9px; background: linear-gradient(90deg, var(--c) var(--p), color-mix(in oklab, var(--color-ink) 14%, transparent) var(--p)); }
+.lab-range::-moz-range-track { height: 10px; border-radius: 9px; background: linear-gradient(90deg, var(--c) var(--p), color-mix(in oklab, var(--color-ink) 14%, transparent) var(--p)); }
+.lab-range::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -9px; border-radius: 50%; background: #fff; border: 7px solid var(--c); box-shadow: 0 3px 9px rgb(0 0 0 / .28); transition: scale .15s; }
+.lab-range::-moz-range-thumb { width: 15px; height: 15px; border-radius: 50%; background: #fff; border: 7px solid var(--c); box-shadow: 0 3px 9px rgb(0 0 0 / .28); }
+.lab-range:active::-webkit-slider-thumb { scale: 1.15; }
