@@ -48,7 +48,7 @@ export default function Payments() {
 function CopyRow({ label, value }: { label: string; value: string }) {
   const { a } = useApp(), [ok, set] = useState(false);
   const copy = async () => { try { await navigator.clipboard.writeText(value); set(true); setTimeout(() => set(false), 2000); } catch { /* буфер недоступен: номер можно выделить вручную */ } };
-  return <div className="flex items-center justify-between gap-3 rounded-control border border-line bg-white px-4 py-3"><div className="min-w-0"><p className="text-[13px] text-ink-muted">{label}</p><p className="select-all break-words text-lg font-semibold tabular-nums text-ink">{value}</p></div><Button variant="secondary" size="sm" onClick={() => void copy()} aria-label={`${a.copy}: ${label}`}>{ok ? <Check className="size-4" /> : <Copy className="size-4" />}<span className="hidden sm:inline">{ok ? a.copied : a.copy}</span></Button></div>;
+  return <div className="flex items-center justify-between gap-3 rounded-control border border-line bg-surface px-4 py-3"><div className="min-w-0"><p className="text-[13px] text-ink-muted">{label}</p><p className="select-all break-words text-lg font-semibold tabular-nums text-ink">{value}</p></div><Button variant="secondary" size="sm" onClick={() => void copy()} aria-label={`${a.copy}: ${label}`}>{ok ? <Check className="size-4" /> : <Copy className="size-4" />}<span className="hidden sm:inline">{ok ? a.copied : a.copy}</span></Button></div>;
 }
 function OrderCard({ o, pay, reload }: { o: Order; pay: Orders["pay"]; reload: () => void }) {
   const { a, ui, msg } = useApp(), toast = useToast(), [busy, setBusy] = useState(false), open = o.status === "pending_payment" || o.status === "rejected";

@@ -1,13 +1,56 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/geologica";
 @import "../../design/tokens.css";
 
-@theme { --font-sans: "Inter Variable", "Inter", system-ui, sans-serif; --color-ink: #242824; --color-paper: #F7F7F2; --color-line: #E3E5DF; }
-
 @layer base {
-  html { background: var(--color-ivory); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+  html { background: var(--page-a); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
   body { font-family: var(--font-sans); font-feature-settings: "cv11", "ss01"; }
-  ::selection { background: color-mix(in oklab, var(--color-lavender) 35%, transparent); }
-  h1, h2, h3 { letter-spacing: -0.02em; text-wrap: balance; }
+  ::selection { background: color-mix(in oklab, var(--color-lavender) 38%, transparent); }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.025em; text-wrap: balance; }
   p { text-wrap: pretty; }
 }
+
+@layer components {
+  /* Поверхность карточки: свет сверху, мягкая цветная тень, линия рельефа в углу */
+  .card-face { background: linear-gradient(180deg, color-mix(in oklab, var(--color-surface) 100%, #fff 0%), color-mix(in oklab, var(--color-surface) 93%, var(--color-ground))); box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), 0 1px 2px rgb(29 38 34 / .05), 0 18px 34px -26px rgb(var(--glow) / .75); }
+
+  /* .fx — карточка отвечает на курсор: лёгкий наклон и пятно света. Координаты ставит scene/pointer.ts */
+  .fx { --mx: 50%; --my: 50%; --rx: 0deg; --ry: 0deg; position: relative; transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .35s var(--ease-calm), box-shadow .35s var(--ease-calm); }
+  .fx::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(300px circle at var(--mx) var(--my), rgb(var(--glow) / .20), transparent 70%); }
+  .fx > * { position: relative; }
+  @media (hover: hover) { .fx:hover { transition-duration: .08s, .35s; box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), 0 30px 50px -30px rgb(var(--glow) / 1); } .fx:hover::before { opacity: 1; } }
+  .fx:active { transform: scale(.985); }
+
+  .rise { animation: rise .5s var(--ease-calm) both; }
+  .twinkle { animation: twinkle 4.5s ease-in-out infinite; }
+  .drift { animation: drift 60s linear infinite; }
+  .par { transform: translate3d(calc(var(--px) * var(--d, 10) * 1px), calc(var(--py) * var(--d, 10) * .4px), 0); }
+  .no-bar { scrollbar-width: none; } .no-bar::-webkit-scrollbar { display: none; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes twinkle { 50% { opacity: .25; } }
+@keyframes drift { to { transform: translateX(-50%); } }
+@keyframes star-fall { 45% { transform: translate(-46vw, 220px) scale(.4); opacity: 0; } 46% { transform: translate(0, -60px); opacity: 0; } }
+.bar-fill { background-image: linear-gradient(90deg, rgb(255 255 255 / 0) 30%, rgb(255 255 255 / .38)); }
+.page-sky { background: radial-gradient(120vw 80vh at 85% -10%, var(--page-b), transparent 60%), radial-gradient(90vw 70vh at -10% 105%, var(--page-b), transparent 60%), linear-gradient(180deg, var(--page-a), var(--page-c)); }
+.aurora { background: conic-gradient(from 200deg at 50% -20%, transparent 25%, rgb(130 200 160 / .55) 34%, rgb(130 116 200 / .6) 46%, rgb(120 200 190 / .5) 58%, transparent 70%); filter: blur(46px); animation: aurora 9s ease-in-out both; }
+@keyframes aurora { 0% { transform: translateX(-14%) skewX(-8deg); } 50% { transform: translateX(10%) skewX(10deg); } 100% { transform: translateX(-6%) skewX(-4deg); } }
+/* Маршрут: пунктирная тропа, на которой стоят номера модулей */
+.route { position: relative; }
+.route::before { content: ""; position: absolute; left: 21px; top: 24px; bottom: 24px; width: 3px; border-radius: 3px; background: radial-gradient(circle, var(--color-border-input) 1.5px, transparent 1.9px) 50% 0 / 3px 10px repeat-y; }
+@media (min-width: 640px) { .route::before { left: 23px; } }
+/* Награды: блик идёт за курсором, у редких — медленные лучи и сияние */
+.medal-glare { transform: translateX(calc((var(--gx, .5) - .5) * 190px)); }
+.medal-rays { transform-origin: 100px 100px; animation: spin 60s linear infinite; }
+.medal-aurora { transform-origin: 100px 100px; animation: aurora-spin 14s ease-in-out infinite alternate; }
+@keyframes aurora-spin { from { transform: rotate(-20deg) scale(1.3); } to { transform: rotate(70deg) scale(1.3); } }
+.plinth { display: block; width: 62%; height: 12px; margin-top: 2px; border-radius: 50%; background: radial-gradient(closest-side, rgb(var(--glow) / .55), transparent); }
+.case-locked { background: radial-gradient(circle at 50% 42%, #46514A, #1D2622 72%); }
+.case-spawn { background: radial-gradient(circle at 50% 42%, #5C7164, #1D2622 72%); }
+.case-uncommon { background: radial-gradient(circle at 50% 42%, #7A5230, #1F2420 72%); }
+.case-epic { background: radial-gradient(circle at 50% 42%, #28589A, #131C2C 74%); }
+.case-ascended { background: radial-gradient(circle at 50% 42%, #66409E, #1B1329 74%); }
+.case-mythic { background: radial-gradient(circle at 50% 42%, #7A5A1E, #17101F 70%); }
+.flame { transform-origin: 30px 50px; animation: flame 1.5s ease-in-out infinite alternate; }
+@keyframes flame { 0% { transform: scale(1, .94) skewX(2deg); } 40% { transform: scale(.96, 1.05) skewX(-3deg); } 100% { transform: scale(1.03, 1) skewX(3deg); } }

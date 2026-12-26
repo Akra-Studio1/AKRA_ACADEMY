@@ -17,6 +17,7 @@ import { Player } from "./Player";
 import { MentorPanel } from "../Mentor";
 import { useRewards } from "./Rewards";
 import { TaskForm } from "./TaskForm";
+import { CountUp } from "@/shared/ui/CountUp";
 
 const ICON: Record<TaskKind, typeof Play> = { video: Play, interactive: MousePointerClick, practice: PencilLine, recap: BookOpenCheck };
 export default function Lesson() {
@@ -52,7 +53,7 @@ function Ready({ d }: { d: LessonData }) {
         </div>
         <div ref={panel} className="lg:sticky lg:top-6"><Card className={cn("transition-colors", done && "border-sage-700/40 bg-sage/10")}>
           <AnimatePresence initial={false}>{done && <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto", transition: tr.slow }} className="overflow-hidden"><p className="flex items-center gap-2 text-lg font-semibold text-sage-800"><CircleCheck className="size-6" />{a.l_finished}</p><p className="mt-1 text-[15px] leading-snug text-ink">{a.l_finished_t.replace("{x}", String(ap))} {missed && a.l_missed}</p><div className="my-4 border-t border-sage-700/20" /></motion.div>}</AnimatePresence>
-          <p className="flex items-baseline justify-between"><span className="text-sm text-ink-muted">AP</span><span className="text-2xl font-semibold tabular-nums text-ink">{ap}<span className="text-sm font-normal text-ink-muted"> / 100</span></span></p><Bar value={ap} className="mt-2" label="AP" />
+          <p className="flex items-baseline justify-between"><span className="text-sm text-ink-muted">AP</span><span className="relative font-display text-3xl font-semibold tabular-nums text-ink"><CountUp to={ap} /><span className="font-sans text-sm font-normal text-ink-muted"> / 100</span><ApFly ap={ap} /></span></p><Bar value={ap} className="mt-2" label="AP" />
           <p className="mt-4 flex justify-between text-sm"><span className="text-ink-muted">{a.watched}</span><span className="tabular-nums text-ink">{Math.min(100, Math.round((watched / d.duration) * 100))}%</span></p>
           <div className="mt-5 space-y-2">{d.next && (d.next.ready ? <Link to={`/app/lesson/${d.next.id}`} className={button({ variant: done ? "primary" : "secondary", className: "h-auto w-full justify-between whitespace-normal py-2.5 text-left leading-snug" })}><span><span className="block text-xs font-normal opacity-80">{a.l_next}</span>{d.next.n} {d.next.title}</span><ArrowRight className="size-4 shrink-0" /></Link> : <p className="rounded-control border border-line px-4 py-2.5 text-sm leading-snug text-ink-muted">{a.l_next}: {d.next.n} {d.next.title}. {a.lesson_soon}.</p>)}
             {d.prev && <Link to={`/app/lesson/${d.prev.id}`} className="flex items-center gap-1.5 px-1 py-1.5 text-sm text-ink-muted hover:text-ink"><ArrowLeft className="size-4 shrink-0" />{d.prev.n} {d.prev.title}</Link>}</div></Card></div>
@@ -60,8 +61,14 @@ function Ready({ d }: { d: LessonData }) {
     </>
   );
 }
+/** Прибавка AP: «+30» взлетает над счётчиком. На телефоне счётчик ниже видео, поэтому там прибавка всплывает по центру экрана. */
+function ApFly({ ap }: { ap: number }) {
+  const was = useRef(ap), [fly, setFly] = useState<{ n: number; k: number } | null>(null);
+  useEffect(() => { const d = ap - was.current; was.current = ap; if (d <= 0) return; setFly({ n: d, k: Date.now() }); const id = setTimeout(() => setFly(null), 1700); return () => clearTimeout(id); }, [ap]);
+  return <AnimatePresence>{fly && <motion.span key={fly.k} aria-hidden initial={{ opacity: 0, y: 26, scale: 0.5 }} animate={{ opacity: [0, 1, 1, 0], y: [26, -6, -14, -52], scale: [0.5, 1.25, 1, 1] }} transition={{ duration: 1.6, times: [0, 0.2, 0.65, 1] }} className="pointer-events-none fixed left-1/2 top-1/3 z-[65] -ml-16 flex w-32 items-center justify-center gap-1.5 rounded-full bg-charcoal py-2 text-2xl text-[#FFE3A3] shadow-2xl lg:absolute lg:left-auto lg:right-0 lg:top-0 lg:ml-0"><svg viewBox="-13 -13 26 26" className="size-5"><path d="M0-13 2.6-2.6 13 0 2.6 2.6 0 13-2.6 2.6-13 0-2.6-2.6Z" fill="currentColor" /></svg>+{fly.n} AP</motion.span>}</AnimatePresence>;
+}
 function Row({ icon: I, title, hint, ap, got, skipped, open, onOpen, children }: { icon: typeof Play; title: string; hint?: string; ap: number; got: boolean; skipped?: boolean; open?: boolean; onOpen?: () => void; children?: React.ReactNode }) {
-  const { a } = useApp(), head = <><span className={cn("grid size-10 shrink-0 place-items-center rounded-control", got ? "bg-sage-700 text-white" : "bg-ivory text-sage-800")}>{got ? <Check className="size-5" strokeWidth={3} /> : <I className="size-5" />}</span><span className="min-w-0 flex-1"><span className="block font-medium leading-snug text-ink">{title}</span>{hint && <span className="block text-sm text-ink-muted">{hint}</span>}</span>{!got && skipped && <Badge>{a.l_skipped}</Badge>}<span className={cn("text-sm font-semibold tabular-nums", got ? "text-sage-800" : "text-ink-muted")}>{got ? "" : "+"}{ap} AP</span></>;
-  return <li className="overflow-hidden rounded-card border border-line bg-white">{onOpen ? <button type="button" aria-expanded={open} onClick={onOpen} className="flex w-full items-center gap-3.5 p-4 text-left hover:bg-ivory/50">{head}<ChevronDown className={cn("size-5 text-ink-muted transition-transform", open && "rotate-180")} /></button> : <div className="flex items-center gap-3.5 p-4">{head}</div>}
+  const { a } = useApp(), head = <><span className={cn("grid size-10 shrink-0 place-items-center rounded-control", got ? "bg-sage-700 text-white" : "bg-ground text-sage-800")}>{got ? <Check className="size-5" strokeWidth={3} /> : <I className="size-5" />}</span><span className="min-w-0 flex-1"><span className="block font-medium leading-snug text-ink">{title}</span>{hint && <span className="block text-sm text-ink-muted">{hint}</span>}</span>{!got && skipped && <Badge>{a.l_skipped}</Badge>}<span className={cn("text-sm font-semibold tabular-nums", got ? "text-sage-800" : "text-ink-muted")}>{got ? "" : "+"}{ap} AP</span></>;
+  return <li className="card-face overflow-hidden rounded-card border border-line">{onOpen ? <button type="button" aria-expanded={open} onClick={onOpen} className="flex w-full items-center gap-3.5 p-4 text-left hover:bg-ground/50">{head}<ChevronDown className={cn("size-5 text-ink-muted transition-transform", open && "rotate-180")} /></button> : <div className="flex items-center gap-3.5 p-4">{head}</div>}
     <AnimatePresence initial={false}>{open && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1, transition: tr.slow }} exit={{ height: 0, opacity: 0, transition: tr.base }} className="overflow-hidden"><div className="border-t border-line bg-paper/60 p-4 sm:p-6">{children}</div></motion.div>}</AnimatePresence></li>;
 }

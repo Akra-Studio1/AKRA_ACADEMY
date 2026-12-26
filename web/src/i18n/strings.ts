@@ -31,11 +31,15 @@ const ru = {
   footer_rights: "AKRA Studio", footer_legal: "Юридические документы публикуются перед запуском продаж.",
   nf_title: "Страница не найдена", nf_back: "На главную",
   holiday_close: "Понятно",
-  hol_newyear: "С Новым годом! Пусть в новом году всё задуманное получается.",
+  hol_valentine: "С 14 февраля! Учиться чему-то новому — тоже признание в любви. Себе.",
+  hol_nauryz: "Наурыз құтты болсын! Природа просыпается, и самое время начать новое.",
+  hol_sep1: "С началом учебного года! Маршрут построен, рюкзак собран.",
+  hol_halloween: "Хэллоуин в AKRA. Осторожно: знания могут преследовать вас всю жизнь.",
+  hol_newyear: "С Новым годом! Поднимайтесь выше в новом году. По сайту спрятаны подарки: найдите их все.",
   hol_march8: "С 8 Марта! Весеннего настроения и вдохновения для учёбы.",
   hol_may7: "С Днём защитника Отечества! Спасибо тем, кто стоит на страже.",
   hol_dec16: "С Днём Независимости Казахстана! Тәуелсіздік күні құтты болсын!",
-  hol_aug13: "Сегодня особенный день для AKRA Studio. Спасибо, что учитесь с нами!",
+  hol_aug13: "Royal Edition. Сегодня день рождения AKRA. Спасибо, что вы с нами!",
 };
 export type Strings = typeof ru;
 
@@ -71,11 +75,15 @@ const kk: Strings = {
   footer_rights: "AKRA Studio", footer_legal: "Заңдық құжаттар сату басталар алдында жарияланады.",
   nf_title: "Бет табылмады", nf_back: "Басты бетке",
   holiday_close: "Түсінікті",
-  hol_newyear: "Жаңа жылыңызбен! Жаңа жылда ойлағаныңыздың бәрі орындалсын.",
+  hol_valentine: "14 ақпан құтты болсын! Жаңа нәрсе үйрену де сүйіспеншіліктің бір түрі. Өзіңізге деген.",
+  hol_nauryz: "Наурыз мейрамы құтты болсын! Табиғат оянды, жаңа істі бастайтын кез келді.",
+  hol_sep1: "Жаңа оқу жылы құтты болсын! Бағыт белгіленді, рюкзак дайын.",
+  hol_halloween: "AKRA-дағы Хэллоуин. Абайлаңыз: білім сізді өмір бойы қуып жүруі мүмкін.",
+  hol_newyear: "Жаңа жылыңызбен! Жаңа жылда биікке көтеріліңіз. Сайтта сыйлықтар жасырылған: бәрін табыңыз.",
   hol_march8: "8 Наурыз мерекесімен! Көктемгі көңіл күй және оқуға шабыт тілейміз.",
   hol_may7: "Отан қорғаушы күнімен! Күзетте тұрғандарға рахмет.",
   hol_dec16: "Қазақстанның Тәуелсіздік күні құтты болсын!",
-  hol_aug13: "Бүгін AKRA Studio үшін ерекше күн. Бізбен бірге оқып жүргеніңізге рахмет!",
+  hol_aug13: "Royal Edition. Бүгін AKRA-ның туған күні. Бізбен бірге болғаныңызға рахмет!",
 };
 
 const en: Strings = {
@@ -110,11 +118,15 @@ const en: Strings = {
   footer_rights: "AKRA Studio", footer_legal: "Legal documents will be published before sales open.",
   nf_title: "Page not found", nf_back: "Back to home",
   holiday_close: "Got it",
-  hol_newyear: "Happy New Year! May everything you plan come true this year.",
+  hol_valentine: "Happy Valentine’s Day! Learning something new is a love letter too. To yourself.",
+  hol_nauryz: "Happy Nauryz! Nature is waking up, the best time to start something new.",
+  hol_sep1: "Happy new school year! The route is set and the backpack is ready.",
+  hol_halloween: "Halloween at AKRA. Beware: knowledge may haunt you for life.",
+  hol_newyear: "Happy New Year! Climb higher this year. Gifts are hidden around the site: find them all.",
   hol_march8: "Happy International Women’s Day! Spring mood and inspiration for learning.",
   hol_may7: "Happy Defender of the Fatherland Day! Thank you to those who stand guard.",
   hol_dec16: "Happy Independence Day of Kazakhstan!",
-  hol_aug13: "Today is a special day for AKRA Studio. Thank you for learning with us!",
+  hol_aug13: "Royal Edition. Today is AKRA’s birthday. Thank you for being with us!",
 };
 
 export const STRINGS = { ru, kk, en } as const;

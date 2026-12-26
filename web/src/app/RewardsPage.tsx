@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { Flame, Gift, Lock, Trophy, type LucideIcon } from "lucide-react";
 import { useApp } from "@/i18n/app";
 import { rpc, useRpc, type ApiError } from "@/lib/api";
-import { AchIcon } from "@/shared/ui/AchIcon";
+import { Medal } from "@/shared/ui/Medal";
 import { Button } from "@/shared/ui/Button";
 import { Badge, Bar, Card, Load, Note, PageHead, useToast, type Tone } from "@/shared/ui/kit";
 import { prefersReducedMotion } from "@/shared/motion/reduced";
@@ -25,6 +25,6 @@ export default function RewardsPage() {
     return <><PageHead title={a.rewards} />{now > 0 && <Note tone="ok" className="mb-5">{a.d_now}: <b className="font-semibold">{now}%</b></Note>}
       <h2 className="mb-3 text-xl font-semibold text-ink">{a.d_title}</h2><div className="grid gap-4 md:grid-cols-2"><C icon={Flame} title={a.d_streak} text={a.d_streak_t.replace("{n}", String(x.streak_goal))} dsc={s1} v={x.streak} max={x.streak_goal} /><C icon={Trophy} title={a.d_set} text={a.d_set_t} dsc={s2} v={n} max={set.length} /></div><p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-muted">{a.d_note}</p>
       <h2 className="mb-1 mt-10 text-xl font-semibold text-ink">{a.m_title}</h2><p className="mb-4 max-w-2xl text-[15px] leading-relaxed text-ink-muted">{a.m_text}</p>
-      <ul ref={box} className="grid gap-3 [perspective:1200px] md:grid-cols-2">{all.filter((y) => y.rarity === "mythic").map((y) => <li key={y.no} data-id={y.id} className="flex items-center gap-4 rounded-card border border-line bg-white p-4"><AchIcon icon={y.icon} rarity="mythic" locked={!y.at} size="lg" /><div className="min-w-0 flex-1"><p className="font-semibold text-ink">{y.name}</p><p className="text-sm leading-snug text-ink-muted">{y.at && !y.reward_ready ? a.m_wait : y.at ? y.text : `${a.m_locked}. ${y.text}`}</p></div>{y.at ? y.reward_ready && <Button size="sm" disabled={busy === y.id} variant={y.claimed ? "secondary" : "primary"} onClick={() => void claim(y)}>{!y.claimed && <Gift className="size-4" />}{y.claimed ? a.m_open : a.m_get}</Button> : <Lock className="size-5 shrink-0 text-border-input" aria-hidden />}</li>)}</ul><MaterialModal m={m} onClose={() => setM(null)} /></>;
+      <ul ref={box} className="grid gap-3 [perspective:1200px] md:grid-cols-2">{all.filter((y) => y.rarity === "mythic").map((y) => <li key={y.no} data-id={y.id} className="flex items-center gap-4 card-face rounded-card border border-line p-4"><Medal icon={y.icon} no={y.no} rarity="mythic" locked={!y.at} live className="size-24 shrink-0" /><div className="min-w-0 flex-1"><p className="font-semibold text-ink">{y.name}</p><p className="text-sm leading-snug text-ink-muted">{y.at && !y.reward_ready ? a.m_wait : y.at ? y.text : `${a.m_locked}. ${y.text}`}</p></div>{y.at ? y.reward_ready && <Button size="sm" disabled={busy === y.id} variant={y.claimed ? "secondary" : "primary"} onClick={() => void claim(y)}>{!y.claimed && <Gift className="size-4" />}{y.claimed ? a.m_open : a.m_get}</Button> : <Lock className="size-5 shrink-0 text-border-input" aria-hidden />}</li>)}</ul><MaterialModal m={m} onClose={() => setM(null)} /></>;
   }}</Load>}</Load>;
 }

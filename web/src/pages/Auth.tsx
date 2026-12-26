@@ -19,7 +19,7 @@ const code = (e: { code?: string; message?: string }) => (/fetch|network/i.test(
 
 function Panel({ title, text, children }: { title: string; text?: string; children: ReactNode }) {
   const { t } = useI18n();
-  return <section className="mx-auto flex max-w-md flex-col px-5 py-14 sm:py-20"><motion.div variants={fadeUp} initial="hidden" animate="show" className="rounded-panel border border-line bg-white p-7 sm:p-8"><h1 className="text-2xl font-semibold text-ink">{title}</h1>{text && <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{text}</p>}
+  return <section className="mx-auto flex max-w-md flex-col px-5 py-14 sm:py-20"><motion.div variants={fadeUp} initial="hidden" animate="show" className="rounded-panel border border-line bg-surface p-7 sm:p-8"><h1 className="text-2xl font-semibold text-ink">{title}</h1>{text && <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{text}</p>}
     {!isSupabaseConfigured && <p role="note" className="mt-4 flex gap-2.5 rounded-control border border-info-700/30 bg-info-700/5 p-3 text-sm leading-relaxed text-info-700"><CircleAlert className="mt-0.5 size-4 shrink-0" />{t.auth_not_ready}</p>}{children}</motion.div></section>;
 }
 const Err = ({ text }: { text: string }) => (text ? <p role="alert" className="text-sm text-error-700">{text}</p> : null);

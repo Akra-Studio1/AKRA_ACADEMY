@@ -1,50 +1,57 @@
-/* AKRA Academy · Calm Premium Learning — дизайн-токены (Tailwind CSS v4).
-   Палитра утверждена владельцем 21.12.2026. Не заменять случайными цветами.
+/* AKRA Academy · «Восхождение» — дизайн-токены (Tailwind CSS v4).
+   Основа бренда прежняя: Sage, Violet, нейтральные. Поверхности вынесены в токены, чтобы праздничная тема меняла их целиком.
    Текст и кнопки — только оттенки с контрастом ≥ 4.5:1 (WCAG AA). */
 @theme {
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-display: "Geologica Variable", "Inter Variable", system-ui, sans-serif;
 
-  /* Бренд — фоны и декор */
+  /* Постоянные: не зависят от темы (тёмные панели и текст на них) */
   --color-ivory: #F1F1EA;
-  --color-charcoal: #202522;
+  --color-charcoal: #1D2622;
   --color-sage: #829887;
   --color-lavender: #82749D;
+  --color-lavender-300: #B9AED0;
 
-  /* Доступные оттенки — текст, ссылки, кнопки, статусы */
-  --color-sage-700: #667C6B;     /* Primary-кнопка, белый текст 4.51 */
-  --color-sage-800: #5E7263;     /* ссылки и фокус на Ivory 4.56 */
-  --color-lavender-700: #756691; /* текст на Ivory 4.55, белый на нём 5.17 */
-  --color-lavender-300: #9184A9; /* Lavender-текст в тёмной теме 4.50 */
-  --color-ink-muted: #696F69;    /* вторичный текст 4.54 */
-  --color-success-700: #5D7E68;
-  --color-warning-700: #956F33;
-  --color-error-700: #B25D5D;
-  --color-info-700: #5D7997;
-  --color-border-input: #8F977F;
+  /* Поверхности и текст: их переопределяет тема */
+  --color-ground: #E8ECE5;
+  --color-paper: #F0F2EC;
+  --color-surface: #FBFBF7;
+  --color-line: #D3D9D0;
+  --color-ink: #1F2723;
+  --color-ink-muted: #59615B;
+  --color-border-input: #87907F;
 
-  /* Скругления */
+  --color-sage-700: #5C7362;
+  --color-sage-800: #4C6353;
+  --color-lavender-700: #6A5A89;
+  --color-success-700: #4B6F57;
+  --color-warning-700: #82602A;
+  --color-error-700: #A44F4F;
+  --color-info-700: #4C6A8A;
+
   --radius-sm: 6px;
-  --radius-control: 10px;
-  --radius-card: 16px;
-  --radius-panel: 20px;
+  --radius-control: 12px;
+  --radius-card: 20px;
+  --radius-panel: 28px;
 
-  /* Движение: обычные переходы 150–250 мс */
   --ease-calm: cubic-bezier(.2, .7, .2, 1);
   --duration-fast: 150ms;
   --duration-base: 200ms;
   --duration-slow: 250ms;
 }
 
-/* Праздничная тема меняет только акценты; по умолчанию — акценты бренда */
+/* Акценты сцены: по умолчанию бренд, в праздник — цвета темы */
 :root {
-  --holiday-accent: var(--color-sage-700);
+  --holiday-accent: #C9B27A;
   --holiday-accent-2: var(--color-lavender-700);
+  --btn: var(--color-sage-700); --btn-hover: #4C6353; --btn-ink: #fff;
+  --page-a: #DFE7DE; --page-b: #E9E6F0; --page-c: #E6EBE3;
+  --contour: 92 115 98; --contour-2: 106 90 137; --contour-alpha: .2;
+  --glow: 130 116 157;
+  --px: 0; --py: 0;
 }
-
-/* Фокус с клавиатуры */
 :focus-visible { outline: 2px solid var(--color-sage-800); outline-offset: 2px; }
 
-/* Уважение к настройке «уменьшить движение» */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 1ms !important;

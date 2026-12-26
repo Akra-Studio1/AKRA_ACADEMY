@@ -1,6 +1,6 @@
 // Простой текст с разметкой (## заголовок, - список, 1. список, **жирно**, `код`, ``` блок кода). HTML из текста не исполняется.
 import { Fragment, type ReactNode } from "react";
-const inline = (s: string): ReactNode[] => s.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((x, i) => x.startsWith("**") ? <b key={i} className="font-semibold text-ink">{x.slice(2, -2)}</b> : x.startsWith("`") && x.length > 1 ? <code key={i} className="rounded-sm bg-charcoal/6 px-1.5 py-0.5 font-mono text-[.9em] text-ink">{x.slice(1, -1)}</code> : <Fragment key={i}>{x}</Fragment>);
+const inline = (s: string): ReactNode[] => s.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((x, i) => x.startsWith("**") ? <b key={i} className="font-semibold text-ink">{x.slice(2, -2)}</b> : x.startsWith("`") && x.length > 1 ? <code key={i} className="rounded-sm bg-ink/6 px-1.5 py-0.5 font-mono text-[.9em] text-ink">{x.slice(1, -1)}</code> : <Fragment key={i}>{x}</Fragment>);
 export const Code = ({ children }: { children: string }) => <pre className="overflow-x-auto rounded-control bg-charcoal p-4 font-mono text-[13.5px] leading-relaxed text-ivory"><code>{children}</code></pre>;
 export function Prose({ text }: { text: string }) {
   const out: ReactNode[] = []; let list: { ol: boolean; items: string[] } | null = null, code: string[] | null = null;

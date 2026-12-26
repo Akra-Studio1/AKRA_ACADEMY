@@ -1,29 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { activeHoliday, almatyDate, DEFAULT_SETTINGS as S } from "./themes";
+import { activeHoliday, almatyDate, DEFAULT_SETTINGS as S, HOLIDAYS } from "./themes";
+const at = (iso: string, s = S, own = false) => activeHoliday(new Date(iso), s, own)?.id ?? null, noon = (d: string) => at(d + "T06:00:00Z");
 
 describe("праздничные темы (Asia/Almaty)", () => {
-  it("1 января в Алматы наступает раньше, чем по UTC", () => {
-    expect(activeHoliday(new Date("2026-12-31T19:30:00Z"), S, false)?.id).toBe("newyear"); // 00:30 в Алматы
-    expect(activeHoliday(new Date("2026-12-31T18:30:00Z"), S, false)).toBeNull(); // 23:30 31 декабря
+  it("Новый год: с 00:00 31 декабря по 23:59 7 января, через границу года", () => {
+    expect(at("2026-12-30T18:59:00Z")).toBeNull(); expect(at("2026-12-30T19:00:00Z")).toBe("newyear");
+    expect(["2026-12-31", "2027-01-01", "2027-01-07"].map(noon)).toEqual(["newyear", "newyear", "newyear"]); expect(at("2027-01-07T18:59:00Z")).toBe("newyear"); expect(at("2027-01-07T19:00:00Z")).toBeNull();
   });
-  it("тема выключается в 00:00 следующего дня", () => {
-    expect(activeHoliday(new Date("2026-12-16T18:59:00Z"), S, false)?.id).toBe("dec16");
-    expect(activeHoliday(new Date("2026-12-16T19:00:00Z"), S, false)).toBeNull();
+  it("Наурыз идёт три дня, остальные темы один", () => {
+    expect(["2027-03-20", "2027-03-21", "2027-03-22", "2027-03-23", "2027-03-24"].map(noon)).toEqual([null, "nauryz", "nauryz", "nauryz", null]);
+    expect(["2027-02-14", "2027-03-08", "2027-05-07", "2027-08-13", "2027-09-01", "2027-10-31", "2027-12-16"].map(noon)).toEqual(["valentine", "march8", "may7", "aug13", "sep1", "halloween", "dec16"]);
+    expect(["2027-02-15", "2027-03-07", "2027-08-14", "2027-09-02", "2027-11-01", "2027-12-17"].map(noon)).toEqual([null, null, null, null, null, null]);
   });
-  it("все пять утверждённых дат и только они", () => {
-    const on = ["2027-01-01", "2027-03-08", "2027-05-07", "2027-08-13", "2027-12-16"].map((d) => activeHoliday(new Date(d + "T06:00:00Z"), S, false)?.id);
-    expect(on).toEqual(["newyear", "march8", "may7", "aug13", "dec16"]);
-    expect(activeHoliday(new Date("2027-09-01T06:00:00Z"), S, false)).toBeNull(); // День знаний не утверждён (HOL-P1)
+  it("в любой день года активна не больше чем одна тема", () => {
+    for (let i = 0; i < 366; i++) { const d = new Date(Date.UTC(2028, 0, 1 + i)), k = (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); const n = HOLIDAYS.filter((h) => { const a = h.from[0] * 100 + h.from[1], b = h.to[0] * 100 + h.to[1]; return a <= b ? k >= a && k <= b : k >= a || k <= b; }).length; expect(n).toBeLessThan(2); }
   });
-  it("ручное управление владельцем", () => {
-    expect(activeHoliday(new Date("2027-01-01T06:00:00Z"), { ...S, mode: "off" }, false)).toBeNull();
-    expect(activeHoliday(new Date("2027-06-01T06:00:00Z"), { ...S, mode: "march8" }, false)?.id).toBe("march8");
-  });
-  it("видимость темы 13 августа", () => {
-    const d = new Date("2027-08-13T06:00:00Z");
-    expect(activeHoliday(d, { ...S, founderVisibility: "owner" }, false)).toBeNull();
-    expect(activeHoliday(d, { ...S, founderVisibility: "owner" }, true)?.id).toBe("aug13");
-    expect(activeHoliday(d, { ...S, founderVisibility: "off" }, true)).toBeNull();
-  });
+  it("ручное управление владельцем", () => { expect(at("2027-01-01T06:00:00Z", { ...S, mode: "off" })).toBeNull(); expect(at("2027-06-01T06:00:00Z", { ...S, mode: "march8" })).toBe("march8"); });
+  it("видимость темы 13 августа", () => { const d = "2027-08-13T06:00:00Z"; expect(at(d, { ...S, founderVisibility: "owner" })).toBeNull(); expect(at(d, { ...S, founderVisibility: "owner" }, true)).toBe("aug13"); expect(at(d, { ...S, founderVisibility: "off" }, true)).toBeNull(); });
   it("almatyDate", () => expect(almatyDate(new Date("2026-03-07T20:00:00Z"))).toEqual({ year: 2026, month: 3, day: 8 }));
 });
