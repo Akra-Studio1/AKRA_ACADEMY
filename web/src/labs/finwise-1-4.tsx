@@ -1,0 +1,36 @@
+// FinWise 1.4 · Финансовый рентген: разложите своё и долги по чашам весов, потом решите, куда направить свободные деньги.
+import { useState } from "react";
+import { motion } from "motion/react";
+import { cn } from "@/lib/cn";
+import { Chip, kzt, Mission, Num, Say, Shell } from "./kit";
+type Side = "own" | "owe" | "none";
+type It = { n: string; v: number; s: Side; note: string };
+const ITEMS: It[] = [
+  { n: "Вклад", v: 500e3, s: "own", note: "Вклад — ваши деньги, банк их только хранит." },
+  { n: "Автокредит, остаток", v: 1.9e6, s: "owe", note: "Остаток кредита — это долг, даже если машина уже во дворе." },
+  { n: "Машина: сегодня её купят за", v: 2.2e6, s: "own", note: "Машина ваша. Считаем по сегодняшней цене, а не по цене в салоне." },
+  { n: "Лимит кредитной карты", v: 500e3, s: "none", note: "Лимит — деньги банка. Пока вы их не потратили, это не своё и не долг." },
+  { n: "Рассрочка за телефон", v: 240e3, s: "owe", note: "Рассрочка без процентов — тоже долг." },
+  { n: "Наличные", v: 60e3, s: "own", note: "Наличные в кармане зимней куртки тоже считаются." },
+  { n: "Заняли у брата", v: 80e3, s: "owe", note: "Брат промолчит, но долг есть долг." },
+];
+const NAMES: Record<Side, string> = { own: "Есть", owe: "Должен", none: "Не считать" };
+// Куда уходят свободные 60 000 ₸ в месяц: итог через год по сравнению с сегодняшним днём
+const FREE = 60e3, YEAR = [
+  { n: "На вклад под 12 %", f: () => { let s = 0; for (let m = 0; m < 12; m++) s = (s + FREE) * 1.01; return s; }, say: "Деньги копятся и немного растут. Зато они под рукой, если что-то случится." },
+  { n: "Гасить кредит под 24 % раньше срока", f: () => { let s = 0; for (let m = 0; m < 12; m++) s = (s + FREE) * 1.02; return s; }, say: "Каждая погашенная тысяча перестаёт приносить проценты банку. Поэтому дорогой долг двигает стрелку быстрее вклада." },
+  { n: "На новый телефон в рассрочку", f: () => FREE * 12 * 0.6, say: "Телефон за год подешевел. Заплатили 720 000 ₸, а продать его можно за 432 000 ₸." },
+];
+export default function Lab() {
+  const [pos, setPos] = useState<Record<number, Side>>({}), [last, setLast] = useState<number | null>(null), [plan, setPlan] = useState<number | null>(null), [seen, setSeen] = useState<number[]>([]);
+  const sum = (s: Side) => ITEMS.reduce((a, x, i) => a + (pos[i] === s ? x.v : 0), 0), own = sum("own"), owe = sum("owe"), net = own - owe, all = Object.keys(pos).length === ITEMS.length, right = ITEMS.filter((x, i) => pos[i] === x.s).length, good = all && right === ITEMS.length, tilt = Math.max(-13, Math.min(13, (owe - own) / 9e4)), res = YEAR.map((y) => y.f()), max = Math.max(...res);
+  const pan = (s: "own" | "owe") => <div className="min-w-0"><p className="mb-2 flex flex-col text-[15px] sm:flex-row sm:items-baseline sm:justify-between text-ink"><b className="font-semibold">{NAMES[s]}</b><span className="tabular-nums">{kzt(s === "own" ? own : owe)}</span></p><ul className="flex min-h-24 flex-col justify-end gap-1.5 rounded-b-[2rem] rounded-t-md border-2 border-line bg-ground/70 p-2.5">{ITEMS.map((x, i) => pos[i] === s && <motion.li layout key={x.n} initial={{ y: -26, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 380, damping: 24 }} className={cn("rounded-md px-2 py-1 text-center text-[12.5px] leading-tight text-white sm:text-sm", s === "own" ? "bg-[#4C6654]" : "bg-[#A04A45]")}>{x.n.split(/[:,]/)[0]}<span className="block tabular-nums">{kzt(x.v)}</span></motion.li>)}</ul></div>;
+  return <Shell title="Финансовый рентген" lead="Семь строчек из жизни одной семьи. Что здесь своё, что долг, а что вообще не считается? Весы покажут чистую сумму." note="Семья и суммы вымышленные, ставки 12 % и 24 % годовых условные. Это учебная модель, а не финансовая рекомендация.">
+    <ul className="space-y-2.5">{ITEMS.map((x, i) => { const p = pos[i], bad = all && p !== x.s; return <li key={x.n} className={cn("grid gap-2 rounded-control border-2 px-3.5 py-2.5 sm:grid-cols-[1fr_auto] sm:items-center", bad ? "border-error-700/60" : "border-line")}><span className="text-[15px] text-ink">{x.n} <b className="font-semibold tabular-nums">{kzt(x.v)}</b></span><span className="flex flex-wrap gap-1.5">{(["own", "owe", "none"] as const).map((s) => <Chip key={s} on={p === s} onClick={() => { setPos((o) => ({ ...o, [i]: s })); setLast(i); }}>{NAMES[s]}</Chip>)}</span></li>; })}</ul>
+    {last !== null && pos[last] && <Say k={`${last}${pos[last]}${all}`}>{pos[last] === ITEMS[last]!.s ? ITEMS[last]!.note : all ? `Проверьте строку «${ITEMS[last]!.n.split(/[:,]/)[0]}»: это деньги ваши, банка или чьи-то ещё?` : "Записали. Когда разложите всё, спорные строки подсветятся."}</Say>}
+    <div><div aria-hidden className="mx-auto mb-1 h-16 max-w-md"><svg viewBox="0 0 400 64" className="size-full overflow-visible"><path d="M200 18 188 64h24Z" fill="var(--color-ink)" opacity=".75" /><motion.g animate={{ rotate: tilt }} transition={{ type: "spring", stiffness: 60, damping: 9 }} style={{ originX: "200px", originY: "18px", transformBox: "view-box" }}><rect x="40" y="14" width="320" height="8" rx="4" fill="var(--color-sage-700)" /><circle cx="44" cy="18" r="8" fill="#4C6654" /><circle cx="356" cy="18" r="8" fill="#A04A45" /></motion.g><circle cx="200" cy="18" r="7" fill="#FFE3A3" /></svg></div>
+      <div className="grid grid-cols-2 items-end gap-3 sm:gap-6">{pan("own")}{pan("owe")}</div><div className="mt-4 flex flex-wrap gap-x-10 gap-y-3"><Num big label="Чистая сумма" value={kzt(net)} tone={!all ? undefined : net >= 0 ? "good" : "bad"} />{all && <Num label="Разложено верно" value={`${right} из ${ITEMS.length}`} tone={good ? "good" : "bad"} />}</div></div>
+    {good && <div><p className="mb-1 font-display font-semibold text-ink">Что быстрее двигает стрелку?</p><p className="mb-3 text-[15px] text-ink-muted">Каждый месяц у семьи остаётся {kzt(FREE)}. Попробуйте все три варианта и посмотрите, насколько вырастет чистая сумма за год.</p>
+      <div className="space-y-2.5">{YEAR.map((y, i) => <button key={y.n} type="button" aria-pressed={plan === i} onClick={() => { setPlan(i); setSeen((o) => (o.includes(i) ? o : [...o, i])); }} className={cn("block w-full rounded-control border-2 px-3.5 py-3 text-left transition-colors", plan === i ? "border-sage-700 bg-sage-700/8" : "border-line hover:border-border-input")}><span className="flex flex-wrap justify-between gap-x-3 text-[15px] text-ink">{y.n}<b className="font-semibold tabular-nums">{seen.includes(i) ? `+${kzt(res[i]!)}` : "?"}</b></span><span className="mt-2 block h-2.5 overflow-hidden rounded-full bg-ink/8"><motion.i className="block h-full rounded-full bg-sage-700" initial={false} animate={{ width: seen.includes(i) ? `${(res[i]! / max) * 100}%` : "0%" }} transition={{ duration: 0.8, ease: "easeOut" }} /></span></button>)}</div>{plan !== null && <div className="mt-3"><Say k={`p${plan}`}>{YEAR[plan]!.say}</Say></div>}</div>}
+    <Mission ok={good && seen.length === 3} text="Разложите все семь строк верно, потом сравните три способа потратить свободные деньги." done="Чистая сумма семьи 540 000 ₸. Быстрее всего её двигает погашение дорогого долга, но небольшой запас на вкладе всё равно нужен первым." hint={all && !good ? "Спорные строки выделены красной рамкой." : undefined} /></Shell>;
+}
